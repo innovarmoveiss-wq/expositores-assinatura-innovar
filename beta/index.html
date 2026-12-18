@@ -38,7 +38,7 @@ body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#fff}
   var L=['https://storage.fluze.com.br/2/chatbot/1797384106841-Showroom_INNOVAR_Revestimentos.mp4','https://storage.fluze.com.br/2/chatbot/1797384108848-Showroom_INNOVAR_Metais_Loucas.mp4'],k=0;
   function lbl(){b.textContent=v.muted?'🔇 toque para ouvir':'desligar som'}
   function play(){var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;lbl();var q=v.play();if(q&&q.catch)q.catch(function(){})});lbl()}
-  function unmute(){if(v.muted&&!b.dataset.off){v.muted=false;play()}}
+  function unmute(e){if(e&&e.target===b)return;if(v.muted&&!b.dataset.off){v.muted=false;play()}}
   ['touchstart','click','keydown','scroll'].forEach(function(ev){document.addEventListener(ev,unmute,{passive:true,capture:true})});
   v.addEventListener('ended',function(){k=(k+1)%L.length;v.src=L[k];play()});
   b.addEventListener('click',function(e){e.stopPropagation();v.muted=!v.muted;b.dataset.off=v.muted?'1':'';play()},true);
