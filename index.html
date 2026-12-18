@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>window.onerror=function(m,u,l,c){try{var d=document.getElementById("jserr")||document.createElement("div");d.id="jserr";d.style.cssText="position:fixed;left:0;right:0;top:0;z-index:99;background:#b00020;color:#fff;font:13px/1.3 monospace;padding:8px";d.textContent="Erro: "+m+" (linha "+l+":"+c+") "+navigator.userAgent;(document.body||document.documentElement).appendChild(d)}catch(e){}};</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INNOVAR Showroom e Expositores</title>
 <meta name="claude:search" content="Catálogo interativo de expositores INNOVAR em formato de livro que folheia. O visitante escolhe a categoria (revestimentos e pisos, louças e metais, funcional, quadros iluminados, escritório, portas, telhas ou catálogo completo) e passa as páginas com toque, arraste ou setas; adiciona expositores a uma seleção (carrinho) e conclui com um cadastro rápido enviado por WhatsApp para pedir orçamento. Visual grafite, azul-gelo e dourado da marca INNOVAR, como um flipbook digital.">
@@ -56,7 +57,7 @@ a{color:inherit}
 .pick h2{font-size:clamp(26px,5vw,40px);font-weight:600;margin:0 0 6px;line-height:1.08;letter-spacing:-.01em}
 .pick .sub{color:var(--mute);margin:0 0 20px;font-size:16px}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
-.cat{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--g1);border-radius:4px;padding:10px 14px 10px 10px;min-height:82px;transition:transform .15s,border-color .15s}
+.cat{text-decoration:none;display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--g1);border-radius:4px;padding:10px 14px 10px 10px;min-height:82px;transition:transform .15s,border-color .15s}
 .cat::after{content:"›";color:var(--gold);font-size:26px;line-height:1}
 .cat:hover,.cat:focus-visible{transform:translateY(-2px);border-color:var(--gold);outline:none}
 .cat img{width:92px;height:64px;object-fit:cover;object-position:78% 50%;border-radius:2px;background:var(--g1)}
@@ -575,7 +576,7 @@ body.shop .dock{display:block}
       drawCart2();
     }
   });
-  $("cats").innerHTML = C.map((c) => '<button class="cat'.concat(c.all ? " all" : "", '" data-c="').concat(c.id, '"><img src="').concat(t(c.c), '" alt="" loading="lazy"><div><b>').concat(c.n, "</b><span>").concat(c.d, "</span></div></button>")).join("");
+  $("cats").innerHTML = C.map((c) => '<a class="cat'.concat(c.all ? " all" : "", '" href="#').concat(c.id, '"><img src="').concat(t(c.c), '" alt="" loading="lazy"><div><b>').concat(c.n, "</b><span>").concat(c.d, "</span></div></a>")).join("");
   $("chips").innerHTML = C.map((c) => '<button class="chip" data-c="'.concat(c.id, '">').concat(c.all ? "Tudo" : c.n, "</button>")).join("");
   let cat = null, pages = [], i = 0, busy = false;
   const cache = {};
@@ -646,6 +647,11 @@ body.shop .dock{display:block}
   });
   const h = location.hash.slice(1);
   if (C.some((c) => c.id === h)) open2(h);
+  window.addEventListener("hashchange", function() {
+    var hh = location.hash.slice(1);
+    if (C.some(function(c) { return c.id === hh; })) { if (!cat || cat.id !== hh || !($("list").classList.contains("on") || $("viewer").classList.contains("on"))) open2(hh); }
+    else if (!hh) { $("list").classList.remove("on"); $("viewer").classList.remove("on"); document.body.classList.remove("shop"); $("home").style.display = ""; }
+  });
   drawCart2();
 }
 </script>
