@@ -26,7 +26,7 @@ body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#fff}
 </style>
 </head>
 <body>
-<video id="v" autoplay playsinline webkit-playsinline preload="auto" poster="../hero2.jpg" src="https://storage.fluze.com.br/2/chatbot/1797384106841-Showroom_INNOVAR_Revestimentos.mp4"></video>
+<video id="v" autoplay playsinline webkit-playsinline preload="auto" poster="../hero2.jpg" src="video/showroom-revestimentos.mp4"></video>
 <div class="veu"></div>
 <img class="logo" src="../logo-lg-w.png" alt="innovar showrooms e expositores">
 <button class="som" id="som" type="button">desligar som</button>
@@ -35,7 +35,7 @@ body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#fff}
 <script>
 (function(){
   var v=document.getElementById('v'),b=document.getElementById('som');
-  var L=['https://storage.fluze.com.br/2/chatbot/1797384106841-Showroom_INNOVAR_Revestimentos.mp4','https://storage.fluze.com.br/2/chatbot/1797384108848-Showroom_INNOVAR_Metais_Loucas.mp4'],k=0;
+  var L=['video/showroom-revestimentos.mp4','video/showroom-metais-loucas.mp4'],k=0;
   function lbl(){b.textContent=v.muted?'🔇 toque para ouvir':'desligar som'}
   function play(){var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;lbl();var q=v.play();if(q&&q.catch)q.catch(function(){})});lbl()}
   function unmute(e){if(e&&e.target===b)return;if(v.muted&&!b.dataset.off){v.muted=false;play()}}
