@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>INNOVAR Showroom e Expositores</title>
+<meta name="description" content="Conheça o showroom INNOVAR e compre os expositores da linha assinatura.">
+<meta property="og:title" content="INNOVAR Showroom e Expositores">
+<meta property="og:description" content="Conheça o showroom INNOVAR e compre os expositores.">
+<link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#1E252A;overflow:hidden}
+body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#fff}
+#v{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;background:#1E252A}
+.veu{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;background:linear-gradient(180deg,rgba(30,37,42,.55) 0%,rgba(30,37,42,0) 22%,rgba(30,37,42,0) 55%,rgba(30,37,42,.85) 100%)}
+.logo{position:fixed;left:20px;top:calc(18px + env(safe-area-inset-top));width:200px;max-width:52vw;height:auto}
+.som{position:fixed;right:16px;top:calc(16px + env(safe-area-inset-top));border:1.5px solid rgba(255,255,255,.55);background:rgba(30,37,42,.45);color:#fff;border-radius:99px;min-height:44px;padding:0 16px;font:13px/1 'Fragment Mono',monospace;cursor:pointer}
+.txt{position:fixed;left:20px;bottom:calc(30px + env(safe-area-inset-bottom));right:20px;max-width:560px}
+.txt p{margin:0 0 6px;font:13px/1.3 'Fragment Mono',monospace;color:#D59B2F}
+.txt h1{margin:0;font-size:28px;line-height:1.1;font-weight:600;max-width:15em}
+.buy{position:fixed;right:18px;bottom:calc(26px + env(safe-area-inset-bottom));display:inline-block;background:#D59B2F;color:#fff;text-decoration:none;font-weight:700;font-size:17px;border-radius:99px;padding:16px 24px;box-shadow:0 6px 20px rgba(0,0,0,.35);-webkit-animation:pulse 2.2s infinite;animation:pulse 2.2s infinite}
+.buy:active{background:#B07E1F}
+@-webkit-keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(213,155,47,.6)}60%{box-shadow:0 0 0 14px rgba(213,155,47,0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(213,155,47,.6)}60%{box-shadow:0 0 0 14px rgba(213,155,47,0)}}
+@media (max-width:640px){.txt{bottom:calc(104px + env(safe-area-inset-bottom))}.txt h1{font-size:24px}.buy{left:18px;right:18px;text-align:center}}
+</style>
+</head>
+<body>
+<video id="v" autoplay muted playsinline webkit-playsinline preload="auto" poster="../hero2.jpg" src="https://storage.fluze.com.br/2/chatbot/1797384106841-Showroom_INNOVAR_Revestimentos.mp4"></video>
+<div class="veu"></div>
+<img class="logo" src="../logo-lg-w.png" alt="innovar showrooms e expositores">
+<button class="som" id="som" type="button">ativar som</button>
+<div class="txt"><p>showroom innovar · linha assinatura</p><h1>Inteligência industrial aplicada à exposição comercial.</h1></div>
+<a class="buy" href="../">Compre os expositores →</a>
+<script>
+(function(){
+  var v=document.getElementById('v'),b=document.getElementById('som');
+  var L=['https://storage.fluze.com.br/2/chatbot/1797384106841-Showroom_INNOVAR_Revestimentos.mp4','https://storage.fluze.com.br/2/chatbot/1797384108848-Showroom_INNOVAR_Metais_Loucas.mp4'],k=0;
+  function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  v.addEventListener('ended',function(){k=(k+1)%L.length;v.src=L[k];play()});
+  b.addEventListener('click',function(){v.muted=!v.muted;b.textContent=v.muted?'ativar som':'desligar som';play()});
+  document.addEventListener('touchstart',function f(){play();document.removeEventListener('touchstart',f)},{passive:true});
+  play();
+})();
+</script>
+</body>
+</html>
