@@ -14,10 +14,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap" rel="stylesheet">
 <style>
+html{overflow-x:hidden}
 :root{color-scheme:light;--navy:#262F34;--navy2:#1E252A;--gold:#D59B2F;--gold2:#B07E1F;--bg:#F5FAFF;--card:#FFFFFF;--ink:#262F34;--mute:#5E676C;--g1:#DFECF2;--g2:#B9C4CA;--g3:#8D9598;--g4:#464B4E;--sans:'Helvetica Neue',Helvetica,Arial,sans-serif;--mono:'Fragment Mono',ui-monospace,Menlo,monospace}
 
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 var(--sans);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 var(--sans);overflow-x:hidden}
 button{font:inherit;cursor:pointer}
 [hidden]{display:none!important}
 a{color:inherit}
@@ -89,6 +90,21 @@ a{color:inherit}
     <div class="cats" id="cats"></div>
   </div>
   <button class="btn" id="homeCart">Ver minha seleção</button>
+<style>
+.contato{max-width:1100px;margin:0 auto;padding:10px 16px 34px;display:flex;flex-direction:column;gap:10px}
+@media(min-width:700px){.contato{flex-direction:row;flex-wrap:wrap}.contato .ct-b{flex:1 1 300px}.ct-t{width:100%}}
+.ct-t{margin:0 0 2px;font:12px/1.3 var(--mono);color:var(--gold2)}
+.ct-b{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--g1);border-radius:8px;padding:14px 16px;min-height:64px}
+.ct-b:hover{border-color:var(--gold)}
+.ct-b .ic{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.ct-b.ig .ic{background:var(--navy)}
+.ct-b b{display:block;font-size:17px}.ct-b small{display:block;font:12px/1.3 var(--mono);color:var(--mute)}
+</style>
+  <div class="contato">
+    <p class="ct-t">Fale com a INNOVAR</p>
+    <a class="ct-b tel" href="tel:+554836450885"><span class="ic" aria-hidden="true">✆</span><span><b>(48) 3645-0885</b><small>toque para ligar</small></span></a>
+    <a class="ct-b ig" href="https://www.instagram.com/innovarsolucoeseespacos/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">◎</span><span><b>Visite nosso Instagram</b><small>@innovarsolucoeseespacos · clique aqui</small></span></a>
+  </div>
   <div class="foot">innovar · showrooms e expositores · armazém, sc · innovar.ind.br · @innovarsolucoeseespacos</div>
 </section>
 
@@ -215,7 +231,7 @@ input[aria-invalid=true]{border-color:#c0392b}
   <div class="low">
     <div class="prog"><i id="bar"></i></div>
     <div class="thumbs" id="thumbs"></div>
-    <p class="vfoot">innovar · (48) 3645-0885 · @innovarsolucoeseespacos</p>
+    <p class="vfoot"><a href="tel:+554836450885" style="color:#DFECF2">(48) 3645-0885</a> · <a href="https://www.instagram.com/innovarsolucoeseespacos/" target="_blank" rel="noopener" style="color:var(--gold)">visite nosso Instagram, clique aqui</a></p>
   </div>
 </section>
 
@@ -272,6 +288,11 @@ body.shop .dock{display:block}
   </div>
   <div class="pgrid" id="pgrid"></div>
   <div class="lmore"><button id="toBook">Folhear o catálogo desta linha</button></div>
+  <div class="contato">
+    <p class="ct-t">Fale com a INNOVAR</p>
+    <a class="ct-b tel" href="tel:+554836450885"><span class="ic" aria-hidden="true">✆</span><span><b>(48) 3645-0885</b><small>toque para ligar</small></span></a>
+    <a class="ct-b ig" href="https://www.instagram.com/innovarsolucoeseespacos/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">◎</span><span><b>Visite nosso Instagram</b><small>@innovarsolucoeseespacos · clique aqui</small></span></a>
+  </div>
 </section>
   <div class="dock" id="dock"><div class="din"><div class="dtx" id="dockTx"><b>Escolha seus expositores</b><span>toque em Quero este nos expositores</span></div><button class="hbtn" id="cta">Pedir proposta <span aria-hidden="true">→</span></button></div></div>
 
@@ -316,7 +337,7 @@ body.shop .dock{display:block}
       <a class="btn" id="waLink" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
       <a class="btn ghost" id="mailLink" href="#" target="_blank" rel="noopener">Enviar também por e-mail</a>
       <button class="btn ghost" id="copy">Copiar pedido</button>
-      <p class="note">WhatsApp INNOVAR: (48) 3645-0885 · E-mail: daniela.land@innovar.ind.br</p>
+      <p class="note">Telefone e WhatsApp: <a href="tel:+554836450885">(48) 3645-0885</a><br><a href="https://www.instagram.com/innovarsolucoeseespacos/" target="_blank" rel="noopener">Visite nosso Instagram, clique aqui</a></p>
     </div>
   </div>
 </div>
@@ -533,7 +554,8 @@ body.shop .dock{display:block}
       return;
     }
     $("err").textContent = "";
-    $("waLink").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg2());
+    var MOB = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    $("waLink").href = (MOB ? "whatsapp://send?phone=" : "https://web.whatsapp.com/send?phone=") + WA + "&text=" + encodeURIComponent(msg2());
     $("mailLink").href = "mailto:daniela.land@innovar.ind.br?cc=contato@innovar.ind.br&subject=" + encodeURIComponent("Pedido de proposta pelo cat\xE1logo \u2013 " + $("fLoja").value.trim()) + "&body=" + encodeURIComponent(msg2());
     $("okT").textContent = "Pedido pronto, ".concat($("fNome").value.trim().split(" ")[0], "!");
     sheet2(3);
