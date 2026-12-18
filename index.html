@@ -29,7 +29,7 @@ a{color:inherit}
 #home{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
 .hph{position:relative;height:clamp(260px,52vw,520px);overflow:hidden}
-.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 1.6s ease-out both}
+.hbg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;animation:zoom 1.6s ease-out both}
 .lam{position:absolute;right:0;top:0;bottom:0;width:clamp(60px,12vw,150px);display:flex}
 .lam i{flex:1;display:block}
 .panel{position:relative;margin-top:-56px;background:var(--navy);clip-path:polygon(0 56px,calc(100% - 140px) 56px,calc(100% - 84px) 0,100% 0,100% 100%,0 100%);padding:80px clamp(18px,5vw,64px) 40px}
@@ -105,13 +105,13 @@ a{color:inherit}
 .chip.on{background:var(--gold);border-color:var(--gold)}
 .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:8px 10px;position:relative}
 .book{position:relative;width:min(100%,1100px,calc((100vh - 330px)*1.395));width:min(100%,1100px,calc((100svh - 330px)*1.395));aspect-ratio:1100/789;perspective:2600px;touch-action:pan-y pinch-zoom}
-.book img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;border-radius:4px;user-select:none;-webkit-user-drag:none}
+.book img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:contain;background:#fff;border-radius:4px;user-select:none;-webkit-user-drag:none}
 @supports not (aspect-ratio:1){.book{height:0;padding-top:71.7%}}
 #under{box-shadow:0 18px 50px rgba(0,0,0,.45)}
-#leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.4,.1,.2,1);will-change:transform;pointer-events:none}
+#leaf{position:absolute;top:0;right:0;bottom:0;left:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.4,.1,.2,1);will-change:transform;pointer-events:none}
 #leaf.idle{transition:none}
 #leaf img{backface-visibility:hidden}
-#leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.28));opacity:var(--sh,0);transition:opacity .75s;backface-visibility:hidden;border-radius:4px}
+#leaf::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.28));opacity:var(--sh,0);transition:opacity .75s;backface-visibility:hidden;border-radius:4px}
 .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:#fff;font-size:24px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .nav:hover,.nav:focus-visible{background:var(--gold2);outline:none}
 .nav.p{left:4px}.nav.n{right:4px}
@@ -157,7 +157,7 @@ a{color:inherit}
 .pickrow .none{font-size:13px;color:#cdd6dc;align-self:center;text-align:center;grid-column:1/-1}
 #homeCart{display:none;margin:0 auto 18px;max-width:1100px;width:calc(100% - 32px)}
 #homeCart.on{display:flex;justify-content:center}
-.sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(10,20,28,.55)}
+.sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;display:none;background:rgba(10,20,28,.55)}
 .sheet.on{display:flex;justify-content:flex-end}
 .spanel{background:var(--card);color:var(--ink);width:min(100%,480px);height:100%;overflow-y:auto;padding:18px 18px 28px;display:flex;flex-direction:column;gap:14px;box-shadow:-10px 0 40px rgba(0,0,0,.3)}
 .spanel h3{margin:0;font-size:24px;line-height:1.15}
@@ -314,164 +314,362 @@ body.shop .dock{display:block}
   </div>
 </div>
 
-<script>
-{
-const r=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
-const C=[
- {id:'revestimentos',n:'Revestimentos e pisos',d:'Mesas, gaveteiros, estantes, livros, quadros',p:r(8,30),c:8},
- {id:'loucas-metais',n:'Louças e metais',d:'Armários, ilhas, totens, cubas e bacias',p:r(31,54),c:31},
- {id:'funcional',n:'Funcional',d:'Demonstração com água no PDV',p:r(55,56),c:55},
- {id:'quadro-iluminado',n:'Quadro iluminado',d:'Cubas e torneiras como peça de design',p:r(57,59),c:57},
- {id:'escritorio',n:'Escritório',d:'Mesas de atendimento e apoio',p:r(60,62),c:60},
- {id:'portas',n:'Portas',d:'Expositor para 12 portas',p:r(63,64),c:63},
- {id:'telhas',n:'Telhas',d:'Quadro, prateleira e livro de telhas',p:r(65,67),c:65},
- {id:'completo',n:'Ver catálogo completo',d:'Todas as 67 páginas',p:[1,...r(3,67),69],c:1,all:1}
-];
-const f=n=>'img/pg-'+String(n).padStart(2,'0')+'.jpg', t=n=>'th/pg-'+String(n).padStart(2,'0')+'.jpg';
-const $=i=>document.getElementById(i);
-const NAMES={"INN0045": "Mesa Retangular", "INN0046": "Mesa Quadrada para Moodboard", "INN0047": "Mesa Quadrada", "INN0053": "Mesa Escaninho 27 SKU", "INN0050": "Mesa Deslizante MDF 90×90", "INN0052": "Mesa Deslizante Metal 90×90", "INN0049": "Mesa Deslizante MDF 120×120", "INN0051": "Mesa Deslizante Metal 120×120", "INN0054": "Gaveteiro 14 Gavetas", "INN0055": "Gaveteiro 7 Gavetas 120×120", "INN0080": "Gaveteiro 7 Gavetas 30×30", "INN0056": "Expositor Deslizante 11 SKU", "INN0057": "Expositor Deslizante 6 SKU", "INN0058": "Expositor Escalonado 6 SKU", "INN0059": "Expositor Escalonado Réguas", "INN0079": "Escalonado Multiformatos Iluminado LE", "INN0061": "Escalonado Multiformatos", "INN0060": "Escalonado Multiformatos Iluminado LD", "INN0062": "Estante Escalonado", "INN0063": "Expositor de Mesa Metal 22 SKU", "INN0064": "Expositor de Mesa Metal 20 SKU", "INN0065": "Expositor de Mesa MDF 16 SKU", "INN0066": "Expositor de Mesa MDF 9 SKU", "INN0067": "Estante Escaninho Deslizante", "INN0068": "Estante Escaninho Escalonado", "INN0069": "Estante Réguas e Pequenos Formatos LE", "INN0072": "Estante Réguas", "INN0099": "Estante Réguas e Pequenos Formatos LD", "INN0070": "Painel Réguas", "INN0071": "Estante Ilha Réguas", "INN0073": "Expositor Painel Vinílicos", "INN0074": "Expositor Vinílicos", "INN0075": "Expositor Livro 10 Páginas", "INN0076": "Expositor Livro 20 Páginas", "INN0077": "Expositor Livro Frontal 11 Páginas", "INN0078": "Expositor Lastras", "INN0089": "Quadro Paginado 120×280", "INN0090": "Quadro Paginado 120×240", "INN0091": "Quadro Paginado 100×200", "INN0092": "Quadro Paginado 80×150", "INN0093": "Expositor Capela", "INN0005": "Armário Cubas e Metais com Gavetas", "INN0006": "Armário Bacias e Metais com Skate", "INN0007": "Armário Cubas e Metais", "INN0097": "Armário Cubas e Metais LE", "INN0008": "Armário Cubas e Metais Painéis Removíveis", "INN0009": "Armário Cubas e Metais LD", "INN0010": "Armário Cubas e Chuveiros INN0010", "INN0096": "Armário Cubas e Chuveiros INN0096", "INN0011": "Armário Cubas e Chuveiros INN0011", "INN0012": "Armário Cubas e Chuveiros INN0012", "INN0095": "Armário Chuveiros e Torneiras LE", "INN0013": "Armário Chuveiros e Torneiras", "INN0014": "Armário Chuveiros e Torneiras LD", "INN0015": "Expositor T Bacias MDF", "INN0016": "Expositor T Cubas e Bacias MDF", "INN0017": "Expositor T Bacias Metal", "INN0018": "Expositor L Bacias Metal", "INN0019": "Expositor L Cuba e Bacia MDF", "INN0020": "Gaveteiro Cubas de Embutir", "INN0021": "Gaveteiro Cubas de Apoio", "INN0022": "Ilha Ambiente Torneiras e Cubas com Arco Iluminado", "INN0023": "Ilha Ambiente Torneiras e Cubas", "INN0024": "Ilha Torneiras e Cubas", "INN0025": "Ilha Torneiras", "INN0026": "Ilha Torneiras e Acessórios com Gancheira", "INN0027": "Ilha Torneiras e Acessórios com Armário", "INN0028": "Expositor Trio de Cubas Metal", "INN0029": "Expositor Trio de Cubas MDF", "INN0030": "Ilha Torneiras 3 Níveis 110 cm", "INN0031": "Ilha Torneiras 3 Níveis 140 cm", "INN0032": "Ilha Chuveiros e Torneiras com Painel de Acessórios", "INN0033": "Torre de Nichos", "INN0034": "Torre de Nichos com Rodízios", "INN0035": "Totem Torneiras MDF 120 cm", "INN0036": "Totem Torneiras MDF 90 cm", "INN0037": "Totem Torneiras MDF 70 cm", "INN0038": "Totem Torneiras Metal 120 cm", "INN0039": "Totem Torneiras Metal 90 cm", "INN0040": "Totem Torneiras Metal 70 cm", "INN0041": "Ilha Torneiras e Acessórios", "INN0042": "Ponta de Gôndola com Armário", "INN0043": "Ponta de Gôndola com Gancheiras INN0043", "INN0044": "Ponta de Gôndola com Gancheiras INN0044", "INN0003": "Expositor Funcional 300 cm", "INN0004": "Expositor Funcional 150 cm", "INN0085": "Quadro Iluminado Cuba e Torneira", "INN0086": "Quadro Iluminado Torneira", "INN0087": "Quadro Iluminado 3 Cubas", "INN0088": "Quadro Iluminado 2 Cubas", "INN0002": "Mesa de Atendimento 110 cm", "INN0001": "Mesa de Atendimento 130 cm", "INN0098": "Mesa de Atendimento 200 cm", "INN0094": "Carrinho Gaveteiro Auxiliar", "INN0048": "Expositor de Portas", "INN0082": "Expositor de Telhas com Prateleiras Iluminadas", "INN0083": "Expositor de Telhas Tipo Quadro", "INN0081": "Expositor de Telhas Livro 6 Páginas", "INN0084": "Expositor de Telhas Livro 12 Páginas"};
-const ON_PAGE={"9": ["INN0045", "INN0046"], "10": ["INN0047", "INN0053"], "11": ["INN0050", "INN0052"], "12": ["INN0049", "INN0051"], "13": ["INN0054", "INN0055"], "14": ["INN0080"], "15": ["INN0056", "INN0057"], "16": ["INN0058", "INN0059"], "17": ["INN0079", "INN0061"], "18": ["INN0060", "INN0062"], "19": ["INN0063", "INN0064"], "20": ["INN0065", "INN0066"], "21": ["INN0067", "INN0068"], "22": ["INN0069", "INN0072"], "23": ["INN0099", "INN0070"], "24": ["INN0071"], "25": ["INN0073", "INN0074"], "26": ["INN0075", "INN0076"], "27": ["INN0077", "INN0078"], "28": ["INN0089", "INN0090"], "29": ["INN0091", "INN0092"], "30": ["INN0093"], "32": ["INN0005", "INN0006"], "33": ["INN0007"], "34": ["INN0008", "INN0097"], "35": ["INN0009", "INN0010"], "36": ["INN0096", "INN0011"], "37": ["INN0095", "INN0012"], "38": ["INN0014", "INN0013"], "39": ["INN0015", "INN0016"], "40": ["INN0017", "INN0018"], "41": ["INN0019"], "42": ["INN0020", "INN0021"], "43": ["INN0022", "INN0023"], "44": ["INN0024", "INN0025"], "45": ["INN0026", "INN0027"], "46": ["INN0028", "INN0029"], "47": ["INN0030", "INN0031"], "48": ["INN0032"], "49": ["INN0033", "INN0034"], "50": ["INN0036", "INN0035"], "51": ["INN0037", "INN0038"], "52": ["INN0039", "INN0040"], "53": ["INN0041", "INN0042"], "54": ["INN0043", "INN0044"], "56": ["INN0003", "INN0004"], "58": ["INN0085", "INN0086"], "59": ["INN0087", "INN0088"], "61": ["INN0002", "INN0001"], "62": ["INN0098", "INN0094"], "64": ["INN0048"], "66": ["INN0083", "INN0082"], "67": ["INN0084", "INN0081"]};
-
-const WA='554836450885';
-let cart={};try{cart=JSON.parse(localStorage.getItem('innovar-cart')||'{}')||{}}catch(e){cart={}}
-const pageOf={};for(const p in ON_PAGE)ON_PAGE[p].forEach(c=>pageOf[c]=+p);
-const save=()=>{try{localStorage.setItem('innovar-cart',JSON.stringify(cart))}catch(e){}};
-const total=()=>Object.values(cart).reduce((a,b)=>a+b,0);
-function drawPick(){
-  const el=$('pick');if(!cat){return}
-  const codes=ON_PAGE[pages[i]]||[];$('pickhd').style.display=codes.length?'':'none';
-  el.innerHTML=codes.length?codes.map(c=>cart[c]?`<div class="add in"><i>✓</i><span>${NAMES[c]}<small>${c} · quantidade</small></span><div class="pq"><button data-q="${c}" data-d="-1" aria-label="Diminuir">−</button><output>${cart[c]}</output><button data-q="${c}" data-d="1" aria-label="Aumentar">+</button></div></div>`:`<button class="add" data-add="${c}"><i>+</i><span>Adicionar: ${NAMES[c]}<small>${c}</small></span></button>`).join(''):'<span class="none">Folheie até um expositor e toque em Adicionar para montar sua seleção.</span>';
-}
-function drawCart(){
-  const n=total();$('badge').textContent=n;if($('lbadge'))$('lbadge').textContent=n;if($('list').classList.contains('on'))refreshCards();
-  $('homeCart').textContent=`Ver minha seleção (${n})`;$('homeCart').classList.toggle('on',n>0);
-  const ks=Object.keys(cart);
-  $('lines').innerHTML=ks.length?ks.map(c=>`<div class="line"><img src="prod/${c}.jpg" alt="" style="object-fit:contain;background:#fff"><div><b>${NAMES[c]}</b><span>${c}</span></div><div class="qty"><button data-q="${c}" data-d="-1" aria-label="Diminuir">−</button><output>${cart[c]}</output><button data-q="${c}" data-d="1" aria-label="Aumentar">+</button></div></div>`).join(''):'<p class="empty">Nenhum expositor ainda. Toque em “Quero este” nos expositores que te interessam.</p>';
-  $('toForm').disabled=!ks.length;
-  $('dockTx').innerHTML=n?`<b>${n} ${n>1?'expositores escolhidos':'expositor escolhido'}</b><span>continue escolhendo ou peça a proposta</span>`:'<b>Escolha seus expositores</b><span>toque em Quero este nos expositores</span>';
-  $('cta').disabled=!n;$('cta').classList.toggle('pulse',n>0);
-  drawPick();
-}
-function sheet(step){$('sheet').classList.add('on');['step1','step2','step3'].forEach((s,k)=>$(s).hidden=k!==step-1);$('sheet').querySelector('.spanel').scrollTop=0}
-function msg(){
-  const v=id=>$(id).value.trim();
-  let m='Olá, INNOVAR! Vi o catálogo e quero receber uma proposta destes expositores:\n';
-  for(const c in cart)m+=`• ${cart[c]}x ${NAMES[c]} (${c})\n`;
-  m+=`\nMeu cadastro:\nNome: ${v('fNome')}\nLoja: ${v('fLoja')}\nCelular: ${v('fCel')}\nE-mail: ${v('fMail')}\nCEP: ${v('fCep')}\nCidade/UF: ${v('fCid')}`;
-  if(v('fCnpj'))m+=`\nCNPJ: ${v('fCnpj')}`;
-  if(v('fObs'))m+=`\nSobre a loja/projeto: ${v('fObs')}`;
-  return m;
-}
-$('cartBtn').onclick=$('homeCart').onclick=$('cta').onclick=()=>{drawCart();sheet(1)};
-$('toForm').onclick=()=>{const n=total();$('sumLine').textContent=`${n} ${n>1?'expositores selecionados':'expositor selecionado'}. Preencha para a equipe comercial INNOVAR preparar sua proposta.`;sheet(2)};
-$('backSel').onclick=()=>sheet(1);
-$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('[data-close]'))$('sheet').classList.remove('on')});
-$('fCel').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length>10?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>6?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d});
-$('fCep').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d});
-for(const f of document.querySelectorAll('#form input'))f.addEventListener('input',()=>f.removeAttribute('aria-invalid'));
-$('form').addEventListener('submit',e=>{
-  e.preventDefault();let bad=null;if(!total()){sheet(1);return}
-  const chk=[['fNome',v=>v.length>1],['fLoja',v=>v.length>1],['fCel',v=>v.replace(/\D/g,'').length>=10],['fMail',v=>/^\S+@\S+\.\S+$/.test(v)],['fCep',v=>v.replace(/\D/g,'').length===8],['fCid',v=>v.length>1]];
-  for(const [id,ok] of chk){const good=ok($(id).value.trim());$(id).setAttribute('aria-invalid',!good);if(!good&&!bad)bad=id}
-  if(bad){$('err').textContent='Para concluir, preencha os campos destacados: nome, loja, celular com DDD, e-mail, CEP (8 números) e cidade.';$(bad).focus();return}
-  $('err').textContent='';
-  $('waLink').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg());
-  $('mailLink').href='mailto:daniela.land@innovar.ind.br?cc=contato@innovar.ind.br&subject='+encodeURIComponent('Pedido de proposta pelo catálogo – '+$('fLoja').value.trim())+'&body='+encodeURIComponent(msg());
-  $('okT').textContent=`Pedido pronto, ${$('fNome').value.trim().split(' ')[0]}!`;
-  sheet(3);
-  try{$('waLink').click()}catch(x){}
-});
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg());$('copy').textContent='Pedido copiado'}catch(e){$('copy').textContent='Não foi possível copiar'}};
-document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-pg]');if(g){const code=g.dataset.pg,pg=+Object.keys(ON_PAGE).find(p=>ON_PAGE[p].includes(code));const c=C.find(x=>x.p.includes(pg));openBook(c.id);const k=pages.indexOf(pg);if(k>=0){i=k;$('under').src=f(pages[i]);ui()}return}
-  const a=e.target.closest('[data-add]');if(a){const c=a.dataset.add;if(cart[c])delete cart[c];else cart[c]=1;save();drawCart();return}
-  const q=e.target.closest('[data-q]');if(q){const c=q.dataset.q;cart[c]=(cart[c]||0)+ +q.dataset.d;if(cart[c]<=0)delete cart[c];save();drawCart()}
-});
-
-$('cats').innerHTML=C.map(c=>`<button class="cat${c.all?' all':''}" data-c="${c.id}"><img src="${t(c.c)}" alt="" loading="lazy"><div><b>${c.n}</b><span>${c.d}</span></div></button>`).join('');
-$('chips').innerHTML=C.map(c=>`<button class="chip" data-c="${c.id}">${c.all?'Tudo':c.n}</button>`).join('');
-let cat=null,pages=[],i=0,busy=false;
-const cache={};const pre=n=>{if(n&&!cache[n]){cache[n]=new Image();cache[n].src=f(n)}};
-function openBook(id,keep){
-  document.body.classList.add('shop');$('list').classList.remove('on');
-  cat=C.find(c=>c.id===id)||C[7];
-  pages=cat.all?cat.p:[1,...cat.p,69];
-  i=keep&&keep<pages.length?keep:(cat.all?0:1);flips=0;$('hint').classList.remove('off');
-  $('home').style.display='none';$('viewer').classList.add('on');
-  document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c===cat.id));
-  document.querySelector('.chip.on')?.scrollIntoView({inline:'center',block:'nearest'});
-  $('thumbs').innerHTML=pages.map((p,k)=>`<button data-k="${k}" aria-label="Página ${k+1}"><img src="${t(p)}" alt="" loading="lazy"></button>`).join('');
-  $('under').src=f(pages[i]);$('leaf').style.visibility='hidden';
-  ui();scrollTo(0,0);
-  if(location.hash!=='#'+cat.id)history.replaceState(null,'','#'+cat.id);
-}
-const DIMS={"INN0045": ["200", "90", "90"], "INN0046": ["130", "45", "130"], "INN0047": ["140", "90", "120"], "INN0053": ["130", "95", "75"], "INN0050": ["130", "105", "100"], "INN0052": ["130", "105", "100"], "INN0049": ["130", "135", "100"], "INN0051": ["130", "135", "100"], "INN0054": ["140", "90", "140"], "INN0055": ["140", "90", "140"], "INN0080": ["90", "90", "52"], "INN0056": ["26", "40", "92"], "INN0057": ["26", "40", "54"], "INN0058": ["50", "50", "55"], "INN0059": ["50", "50", "55"], "INN0079": ["130", "170", "40"], "INN0061": ["130", "170", "40"], "INN0060": ["130", "170", "40"], "INN0062": ["130", "220", "40"], "INN0063": ["9", "6", "50"], "INN0064": ["24", "12", "50"], "INN0065": ["20", "5", "50"], "INN0066": ["40", "7", "35"], "INN0067": ["90", "220", "100"], "INN0068": ["130", "220", "67"], "INN0069": ["170", "220", "40"], "INN0072": ["130", "220", "40"], "INN0099": ["170", "220", "40"], "INN0070": ["130", "220", "40"], "INN0071": ["130", "220", "50"], "INN0073": ["130", "195", "40"], "INN0074": ["56", "190", "56"], "INN0075": ["240", "220", "102"], "INN0076": ["340", "220", "102"], "INN0077": ["130", "240", "128"], "INN0078": ["75", "160", "100"], "INN0089": ["126", "286", "3"], "INN0090": ["126", "246", "3"], "INN0091": ["106", "206", "3"], "INN0092": ["81", "156", "3"], "INN0093": ["130", "155", "65"], "INN0005": ["130", "220", "60"], "INN0006": ["130", "220", "73"], "INN0007": ["130", "220", "44"], "INN0097": ["130", "220", "40"], "INN0008": ["130", "220", "40"], "INN0009": ["130", "220", "40"], "INN0010": ["130", "220", "40"], "INN0096": ["130", "220", "40"], "INN0011": ["130", "220", "40"], "INN0012": ["130", "220", "40"], "INN0095": ["130", "220", "40"], "INN0013": ["130", "220", "40"], "INN0014": ["130", "220", "40"], "INN0015": ["130", "120", "140"], "INN0016": ["130", "120", "140"], "INN0017": ["130", "110", "140"], "INN0018": ["130", "110", "75"], "INN0019": ["130", "120", "75"], "INN0020": ["130", "155", "70"], "INN0021": ["130", "155", "70"], "INN0022": ["175", "175", "107"], "INN0023": ["175", "120", "107"], "INN0024": ["130", "120", "97"], "INN0025": ["110", "155", "85"], "INN0026": ["110", "140", "84"], "INN0027": ["110", "140", "84"], "INN0028": ["130", "102", "60"], "INN0029": ["130", "100", "65"], "INN0030": ["75", "110", "82"], "INN0031": ["75", "140", "85"], "INN0032": ["75", "220", "82"], "INN0033": ["113", "177", "78"], "INN0034": ["112", "176", "60"], "INN0035": ["60", "120", "60"], "INN0036": ["60", "90", "60"], "INN0037": ["60", "70", "60"], "INN0038": ["60", "120", "60"], "INN0039": ["60", "90", "60"], "INN0040": ["60", "70", "60"], "INN0041": ["50", "155", "50"], "INN0042": ["100", "220", "46"], "INN0043": ["100", "220", "43"], "INN0044": ["100", "220", "43"], "INN0003": ["300", "220", "130"], "INN0004": ["150", "220", "130"], "INN0085": ["114", "123", "11"], "INN0086": ["50", "100", "8"], "INN0087": ["178", "100", "18"], "INN0088": ["100", "100", "18"], "INN0002": ["130", "75", "70"], "INN0001": ["110", "100", "55"], "INN0098": ["200", "75", "90"], "INN0094": ["40", "66", "47"], "INN0048": ["129", "225", "100"], "INN0082": ["80", "220", "49"], "INN0083": ["100", "160", "20"], "INN0081": ["200", "220", "104"], "INN0084": ["300", "220", "102"]};
-function prodsOf(c){const out=[];(c.all?C.slice(0,7).flatMap(x=>x.p):c.p).forEach(p=>(ON_PAGE[p]||[]).forEach(code=>out.push(code)));return out}
-function open(id){
-  cat=C.find(c=>c.id===id)||C[7];
-  if(cat.all){openBook('completo');return}
-  document.body.classList.add('shop');
-  $('home').style.display='none';$('viewer').classList.remove('on');$('list').classList.add('on');
-  $('ltitle').firstChild.nodeValue=cat.n;
-  const ps=prodsOf(cat);$('lcount').textContent=ps.length+(ps.length>1?' expositores':' expositor');
-  $('lh').textContent='Expositores para '+cat.n.toLowerCase();
-  $('lchips').innerHTML=C.slice(0,7).map(c=>`<button class="chip${c.id===cat.id?' on':''}" data-c="${c.id}">${c.n}</button>`).join('');
-  $('pgrid').innerHTML=ps.map(cardHTML).join('');
-  document.querySelector('#lchips .chip.on')?.scrollIntoView({inline:'center',block:'nearest'});
-  scrollTo(0,0);
-  if(location.hash!=='#'+cat.id)history.replaceState(null,'','#'+cat.id);
-}
-function cardHTML(c){
-  const d=DIMS[c]||[];const q=cart[c]||0;
-  return `<article class="pc${q?' in':''}" id="pc-${c}"><div class="ph"><img src="prod/${c}.jpg" alt="${NAMES[c]}" loading="lazy"><span class="ok">✓ escolhido</span></div><div class="bd"><h3>${NAMES[c]}</h3><span class="cd">${c}</span>${d.length===3?`<span class="dm">L ${d[0]} · A ${d[1]} · P ${d[2]} cm</span>`:''}<div class="act">${q?`<div class="qs"><button data-q="${c}" data-d="-1" aria-label="Diminuir">−</button><output>${q}<small>quantidade</small></output><button data-q="${c}" data-d="1" aria-label="Aumentar">+</button></div>`:`<button class="qbtn" data-add="${c}">Quero este</button>`}</div><button class="vp" data-pg="${c}">ver detalhes no catálogo</button></div></article>`;
-}
-function refreshCards(){document.querySelectorAll('.pc').forEach(el=>{const c=el.id.slice(3);const n=document.createElement('div');n.innerHTML=cardHTML(c);el.replaceWith(n.firstElementChild)})}
-function ui(){
-  $('title').firstChild.nodeValue=cat.n.replace('Ver catálogo completo','Catálogo completo');
-  $('count').textContent=`Página ${i+1} de ${pages.length}`;
-  $('prev').disabled=i===0;$('next').disabled=i===pages.length-1;
-  $('bar').style.width=((i+1)/pages.length*100)+'%';
-  document.querySelectorAll('.thumbs button').forEach(b=>b.classList.toggle('on',+b.dataset.k===i));
-  document.querySelector('.thumbs button.on')?.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
-  pre(pages[i+1]);pre(pages[i+2]);pre(pages[i-1]);drawPick();
-}
-let flips=0;
-function go(k){
-  if(++flips>=3)$('hint').classList.add('off');
-  if(busy||k===i||k<0||k>=pages.length)return;
-  busy=true;const L=$('leaf'),fwd=k>i,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(red){i=k;$('under').src=f(pages[i]);ui();busy=false;return}
-  L.classList.add('idle');L.style.visibility='visible';
-  if(fwd){$('front').src=f(pages[i]);$('under').src=f(pages[k]);L.style.transform='rotateY(0deg)';L.style.setProperty('--sh',0)}
-  else{$('front').src=f(pages[k]);L.style.transform='rotateY(-180deg)';L.style.setProperty('--sh',1)}
-  i=k;ui();
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{L.classList.remove('idle');L.style.transform=fwd?'rotateY(-180deg)':'rotateY(0deg)';L.style.setProperty('--sh',fwd?1:0)}));
-  setTimeout(()=>{if(!fwd)$('under').src=f(pages[i]);L.style.visibility='hidden';busy=false},780);
-}
-document.addEventListener('click',e=>{
-  const c=e.target.closest('[data-c]');if(c){open(c.dataset.c);return}
-  const k=e.target.closest('[data-k]');if(k)go(+k.dataset.k);
-});
-$('coverBtn').onclick=()=>open('completo');
-$('startBtn').onclick=()=>$('linhas').scrollIntoView({behavior:'smooth'});
-$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);
-$('lback').onclick=()=>{$('list').classList.remove('on');document.body.classList.remove('shop');$('home').style.display='';history.replaceState(null,'',location.pathname+location.search);cat=null};
-$('lcart').onclick=()=>{drawCart();sheet(1)};
-$('toBook').onclick=()=>openBook(cat.id);
-$('back').onclick=()=>{document.body.classList.remove('shop');$('viewer').classList.remove('on');$('home').style.display='';history.replaceState(null,'',location.pathname+location.search);cat=null};
-addEventListener('keydown',e=>{if(!cat||($('sheet').classList.contains('on')&&e.key!=='Escape'))return;if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);if(e.key==='Escape'){if($('sheet').classList.contains('on'))$('sheet').classList.remove('on');else $('back').click()}});
-let sx=null,sy=0;const B=$('book');
-B.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
-B.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;
-  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(dx<0?i+1:i-1);
-  else if(Math.abs(dx)<8&&Math.abs(dy)<8){const R=B.getBoundingClientRect();go(e.clientX>R.left+R.width/2?i+1:i-1)}
-  sx=null});
-
-const h=location.hash.slice(1);
-if(C.some(c=>c.id===h))open(h);
-drawCart();
+<script>{
+  let drawPick2 = function() {
+    const el = $("pick");
+    if (!cat) {
+      return;
+    }
+    const codes = ON_PAGE[pages[i]] || [];
+    $("pickhd").style.display = codes.length ? "" : "none";
+    el.innerHTML = codes.length ? codes.map((c) => cart[c] ? '<div class="add in"><i>\u2713</i><span>'.concat(NAMES[c], "<small>").concat(c, ' \xB7 quantidade</small></span><div class="pq"><button data-q="').concat(c, '" data-d="-1" aria-label="Diminuir">\u2212</button><output>').concat(cart[c], '</output><button data-q="').concat(c, '" data-d="1" aria-label="Aumentar">+</button></div></div>') : '<button class="add" data-add="'.concat(c, '"><i>+</i><span>Adicionar: ').concat(NAMES[c], "<small>").concat(c, "</small></span></button>")).join("") : '<span class="none">Folheie at\xE9 um expositor e toque em Adicionar para montar sua sele\xE7\xE3o.</span>';
+  }, drawCart2 = function() {
+    const n = total();
+    $("badge").textContent = n;
+    if ($("lbadge")) $("lbadge").textContent = n;
+    if ($("list").classList.contains("on")) refreshCards2();
+    $("homeCart").textContent = "Ver minha sele\xE7\xE3o (".concat(n, ")");
+    $("homeCart").classList.toggle("on", n > 0);
+    const ks = Object.keys(cart);
+    $("lines").innerHTML = ks.length ? ks.map((c) => '<div class="line"><img src="prod/'.concat(c, '.jpg" alt="" style="object-fit:contain;background:#fff"><div><b>').concat(NAMES[c], "</b><span>").concat(c, '</span></div><div class="qty"><button data-q="').concat(c, '" data-d="-1" aria-label="Diminuir">\u2212</button><output>').concat(cart[c], '</output><button data-q="').concat(c, '" data-d="1" aria-label="Aumentar">+</button></div></div>')).join("") : '<p class="empty">Nenhum expositor ainda. Toque em \u201CQuero este\u201D nos expositores que te interessam.</p>';
+    $("toForm").disabled = !ks.length;
+    $("dockTx").innerHTML = n ? "<b>".concat(n, " ").concat(n > 1 ? "expositores escolhidos" : "expositor escolhido", "</b><span>continue escolhendo ou pe\xE7a a proposta</span>") : "<b>Escolha seus expositores</b><span>toque em Quero este nos expositores</span>";
+    $("cta").disabled = !n;
+    $("cta").classList.toggle("pulse", n > 0);
+    drawPick2();
+  }, sheet2 = function(step) {
+    $("sheet").classList.add("on");
+    ["step1", "step2", "step3"].forEach((s, k) => $(s).hidden = k !== step - 1);
+    $("sheet").querySelector(".spanel").scrollTop = 0;
+  }, msg2 = function() {
+    const v = (id) => $(id).value.trim();
+    let m = "Ol\xE1, INNOVAR! Vi o cat\xE1logo e quero receber uma proposta destes expositores:\n";
+    for (const c in cart) m += "\u2022 ".concat(cart[c], "x ").concat(NAMES[c], " (").concat(c, ")\n");
+    m += "\nMeu cadastro:\nNome: ".concat(v("fNome"), "\nLoja: ").concat(v("fLoja"), "\nCelular: ").concat(v("fCel"), "\nE-mail: ").concat(v("fMail"), "\nCEP: ").concat(v("fCep"), "\nCidade/UF: ").concat(v("fCid"));
+    if (v("fCnpj")) m += "\nCNPJ: ".concat(v("fCnpj"));
+    if (v("fObs")) m += "\nSobre a loja/projeto: ".concat(v("fObs"));
+    return m;
+  }, openBook2 = function(id, keep) {
+    var _a;
+    document.body.classList.add("shop");
+    $("list").classList.remove("on");
+    cat = C.find((c) => c.id === id) || C[7];
+    pages = cat.all ? cat.p : [1, ...cat.p, 69];
+    i = keep && keep < pages.length ? keep : cat.all ? 0 : 1;
+    flips = 0;
+    $("hint").classList.remove("off");
+    $("home").style.display = "none";
+    $("viewer").classList.add("on");
+    document.querySelectorAll(".chip").forEach((b) => b.classList.toggle("on", b.dataset.c === cat.id));
+    (_a = document.querySelector(".chip.on")) == null ? void 0 : _a.scrollIntoView({ inline: "center", block: "nearest" });
+    $("thumbs").innerHTML = pages.map((p, k) => '<button data-k="'.concat(k, '" aria-label="P\xE1gina ').concat(k + 1, '"><img src="').concat(t(p), '" alt="" loading="lazy"></button>')).join("");
+    $("under").src = f(pages[i]);
+    $("leaf").style.visibility = "hidden";
+    ui2();
+    scrollTo(0, 0);
+    if (location.hash !== "#" + cat.id) history.replaceState(null, "", "#" + cat.id);
+  }, prodsOf2 = function(c) {
+    const out = [];
+    (c.all ? C.slice(0, 7).flatMap((x) => x.p) : c.p).forEach((p) => (ON_PAGE[p] || []).forEach((code) => out.push(code)));
+    return out;
+  }, open2 = function(id) {
+    var _a;
+    cat = C.find((c) => c.id === id) || C[7];
+    if (cat.all) {
+      openBook2("completo");
+      return;
+    }
+    document.body.classList.add("shop");
+    $("home").style.display = "none";
+    $("viewer").classList.remove("on");
+    $("list").classList.add("on");
+    $("ltitle").firstChild.nodeValue = cat.n;
+    const ps = prodsOf2(cat);
+    $("lcount").textContent = ps.length + (ps.length > 1 ? " expositores" : " expositor");
+    $("lh").textContent = "Expositores para " + cat.n.toLowerCase();
+    $("lchips").innerHTML = C.slice(0, 7).map((c) => '<button class="chip'.concat(c.id === cat.id ? " on" : "", '" data-c="').concat(c.id, '">').concat(c.n, "</button>")).join("");
+    $("pgrid").innerHTML = ps.map(cardHTML2).join("");
+    (_a = document.querySelector("#lchips .chip.on")) == null ? void 0 : _a.scrollIntoView({ inline: "center", block: "nearest" });
+    scrollTo(0, 0);
+    if (location.hash !== "#" + cat.id) history.replaceState(null, "", "#" + cat.id);
+  }, cardHTML2 = function(c) {
+    const d = DIMS[c] || [];
+    const q = cart[c] || 0;
+    return '<article class="pc'.concat(q ? " in" : "", '" id="pc-').concat(c, '"><div class="ph"><img src="prod/').concat(c, '.jpg" alt="').concat(NAMES[c], '" loading="lazy"><span class="ok">\u2713 escolhido</span></div><div class="bd"><h3>').concat(NAMES[c], '</h3><span class="cd">').concat(c, "</span>").concat(d.length === 3 ? '<span class="dm">L '.concat(d[0], " \xB7 A ").concat(d[1], " \xB7 P ").concat(d[2], " cm</span>") : "", '<div class="act">').concat(q ? '<div class="qs"><button data-q="'.concat(c, '" data-d="-1" aria-label="Diminuir">\u2212</button><output>').concat(q, '<small>quantidade</small></output><button data-q="').concat(c, '" data-d="1" aria-label="Aumentar">+</button></div>') : '<button class="qbtn" data-add="'.concat(c, '">Quero este</button>'), '</div><button class="vp" data-pg="').concat(c, '">ver detalhes no cat\xE1logo</button></div></article>');
+  }, refreshCards2 = function() {
+    document.querySelectorAll(".pc").forEach((el) => {
+      const c = el.id.slice(3);
+      const n = document.createElement("div");
+      n.innerHTML = cardHTML2(c);
+      el.replaceWith(n.firstElementChild);
+    });
+  }, ui2 = function() {
+    var _a;
+    $("title").firstChild.nodeValue = cat.n.replace("Ver cat\xE1logo completo", "Cat\xE1logo completo");
+    $("count").textContent = "P\xE1gina ".concat(i + 1, " de ").concat(pages.length);
+    $("prev").disabled = i === 0;
+    $("next").disabled = i === pages.length - 1;
+    $("bar").style.width = (i + 1) / pages.length * 100 + "%";
+    document.querySelectorAll(".thumbs button").forEach((b) => b.classList.toggle("on", +b.dataset.k === i));
+    (_a = document.querySelector(".thumbs button.on")) == null ? void 0 : _a.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    pre(pages[i + 1]);
+    pre(pages[i + 2]);
+    pre(pages[i - 1]);
+    drawPick2();
+  }, go2 = function(k) {
+    if (++flips >= 3) $("hint").classList.add("off");
+    if (busy || k === i || k < 0 || k >= pages.length) return;
+    busy = true;
+    const L = $("leaf"), fwd = k > i, red = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    if (red) {
+      i = k;
+      $("under").src = f(pages[i]);
+      ui2();
+      busy = false;
+      return;
+    }
+    L.classList.add("idle");
+    L.style.visibility = "visible";
+    if (fwd) {
+      $("front").src = f(pages[i]);
+      $("under").src = f(pages[k]);
+      L.style.transform = "rotateY(0deg)";
+      L.style.setProperty("--sh", 0);
+    } else {
+      $("front").src = f(pages[k]);
+      L.style.transform = "rotateY(-180deg)";
+      L.style.setProperty("--sh", 1);
+    }
+    i = k;
+    ui2();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      L.classList.remove("idle");
+      L.style.transform = fwd ? "rotateY(-180deg)" : "rotateY(0deg)";
+      L.style.setProperty("--sh", fwd ? 1 : 0);
+    }));
+    setTimeout(() => {
+      if (!fwd) $("under").src = f(pages[i]);
+      L.style.visibility = "hidden";
+      busy = false;
+    }, 780);
+  };
+  var drawPick = drawPick2, drawCart = drawCart2, sheet = sheet2, msg = msg2, openBook = openBook2, prodsOf = prodsOf2, open = open2, cardHTML = cardHTML2, refreshCards = refreshCards2, ui = ui2, go = go2;
+  const r = (a, b) => Array.from({ length: b - a + 1 }, (_, i2) => a + i2);
+  const C = [
+    { id: "revestimentos", n: "Revestimentos e pisos", d: "Mesas, gaveteiros, estantes, livros, quadros", p: r(8, 30), c: 8 },
+    { id: "loucas-metais", n: "Lou\xE7as e metais", d: "Arm\xE1rios, ilhas, totens, cubas e bacias", p: r(31, 54), c: 31 },
+    { id: "funcional", n: "Funcional", d: "Demonstra\xE7\xE3o com \xE1gua no PDV", p: r(55, 56), c: 55 },
+    { id: "quadro-iluminado", n: "Quadro iluminado", d: "Cubas e torneiras como pe\xE7a de design", p: r(57, 59), c: 57 },
+    { id: "escritorio", n: "Escrit\xF3rio", d: "Mesas de atendimento e apoio", p: r(60, 62), c: 60 },
+    { id: "portas", n: "Portas", d: "Expositor para 12 portas", p: r(63, 64), c: 63 },
+    { id: "telhas", n: "Telhas", d: "Quadro, prateleira e livro de telhas", p: r(65, 67), c: 65 },
+    { id: "completo", n: "Ver cat\xE1logo completo", d: "Todas as 67 p\xE1ginas", p: [1, ...r(3, 67), 69], c: 1, all: 1 }
+  ];
+  const f = (n) => "img/pg-" + String(n).padStart(2, "0") + ".jpg", t = (n) => "th/pg-" + String(n).padStart(2, "0") + ".jpg";
+  const $ = (i2) => document.getElementById(i2);
+  const NAMES = { "INN0045": "Mesa Retangular", "INN0046": "Mesa Quadrada para Moodboard", "INN0047": "Mesa Quadrada", "INN0053": "Mesa Escaninho 27 SKU", "INN0050": "Mesa Deslizante MDF 90\xD790", "INN0052": "Mesa Deslizante Metal 90\xD790", "INN0049": "Mesa Deslizante MDF 120\xD7120", "INN0051": "Mesa Deslizante Metal 120\xD7120", "INN0054": "Gaveteiro 14 Gavetas", "INN0055": "Gaveteiro 7 Gavetas 120\xD7120", "INN0080": "Gaveteiro 7 Gavetas 30\xD730", "INN0056": "Expositor Deslizante 11 SKU", "INN0057": "Expositor Deslizante 6 SKU", "INN0058": "Expositor Escalonado 6 SKU", "INN0059": "Expositor Escalonado R\xE9guas", "INN0079": "Escalonado Multiformatos Iluminado LE", "INN0061": "Escalonado Multiformatos", "INN0060": "Escalonado Multiformatos Iluminado LD", "INN0062": "Estante Escalonado", "INN0063": "Expositor de Mesa Metal 22 SKU", "INN0064": "Expositor de Mesa Metal 20 SKU", "INN0065": "Expositor de Mesa MDF 16 SKU", "INN0066": "Expositor de Mesa MDF 9 SKU", "INN0067": "Estante Escaninho Deslizante", "INN0068": "Estante Escaninho Escalonado", "INN0069": "Estante R\xE9guas e Pequenos Formatos LE", "INN0072": "Estante R\xE9guas", "INN0099": "Estante R\xE9guas e Pequenos Formatos LD", "INN0070": "Painel R\xE9guas", "INN0071": "Estante Ilha R\xE9guas", "INN0073": "Expositor Painel Vin\xEDlicos", "INN0074": "Expositor Vin\xEDlicos", "INN0075": "Expositor Livro 10 P\xE1ginas", "INN0076": "Expositor Livro 20 P\xE1ginas", "INN0077": "Expositor Livro Frontal 11 P\xE1ginas", "INN0078": "Expositor Lastras", "INN0089": "Quadro Paginado 120\xD7280", "INN0090": "Quadro Paginado 120\xD7240", "INN0091": "Quadro Paginado 100\xD7200", "INN0092": "Quadro Paginado 80\xD7150", "INN0093": "Expositor Capela", "INN0005": "Arm\xE1rio Cubas e Metais com Gavetas", "INN0006": "Arm\xE1rio Bacias e Metais com Skate", "INN0007": "Arm\xE1rio Cubas e Metais", "INN0097": "Arm\xE1rio Cubas e Metais LE", "INN0008": "Arm\xE1rio Cubas e Metais Pain\xE9is Remov\xEDveis", "INN0009": "Arm\xE1rio Cubas e Metais LD", "INN0010": "Arm\xE1rio Cubas e Chuveiros INN0010", "INN0096": "Arm\xE1rio Cubas e Chuveiros INN0096", "INN0011": "Arm\xE1rio Cubas e Chuveiros INN0011", "INN0012": "Arm\xE1rio Cubas e Chuveiros INN0012", "INN0095": "Arm\xE1rio Chuveiros e Torneiras LE", "INN0013": "Arm\xE1rio Chuveiros e Torneiras", "INN0014": "Arm\xE1rio Chuveiros e Torneiras LD", "INN0015": "Expositor T Bacias MDF", "INN0016": "Expositor T Cubas e Bacias MDF", "INN0017": "Expositor T Bacias Metal", "INN0018": "Expositor L Bacias Metal", "INN0019": "Expositor L Cuba e Bacia MDF", "INN0020": "Gaveteiro Cubas de Embutir", "INN0021": "Gaveteiro Cubas de Apoio", "INN0022": "Ilha Ambiente Torneiras e Cubas com Arco Iluminado", "INN0023": "Ilha Ambiente Torneiras e Cubas", "INN0024": "Ilha Torneiras e Cubas", "INN0025": "Ilha Torneiras", "INN0026": "Ilha Torneiras e Acess\xF3rios com Gancheira", "INN0027": "Ilha Torneiras e Acess\xF3rios com Arm\xE1rio", "INN0028": "Expositor Trio de Cubas Metal", "INN0029": "Expositor Trio de Cubas MDF", "INN0030": "Ilha Torneiras 3 N\xEDveis 110 cm", "INN0031": "Ilha Torneiras 3 N\xEDveis 140 cm", "INN0032": "Ilha Chuveiros e Torneiras com Painel de Acess\xF3rios", "INN0033": "Torre de Nichos", "INN0034": "Torre de Nichos com Rod\xEDzios", "INN0035": "Totem Torneiras MDF 120 cm", "INN0036": "Totem Torneiras MDF 90 cm", "INN0037": "Totem Torneiras MDF 70 cm", "INN0038": "Totem Torneiras Metal 120 cm", "INN0039": "Totem Torneiras Metal 90 cm", "INN0040": "Totem Torneiras Metal 70 cm", "INN0041": "Ilha Torneiras e Acess\xF3rios", "INN0042": "Ponta de G\xF4ndola com Arm\xE1rio", "INN0043": "Ponta de G\xF4ndola com Gancheiras INN0043", "INN0044": "Ponta de G\xF4ndola com Gancheiras INN0044", "INN0003": "Expositor Funcional 300 cm", "INN0004": "Expositor Funcional 150 cm", "INN0085": "Quadro Iluminado Cuba e Torneira", "INN0086": "Quadro Iluminado Torneira", "INN0087": "Quadro Iluminado 3 Cubas", "INN0088": "Quadro Iluminado 2 Cubas", "INN0002": "Mesa de Atendimento 110 cm", "INN0001": "Mesa de Atendimento 130 cm", "INN0098": "Mesa de Atendimento 200 cm", "INN0094": "Carrinho Gaveteiro Auxiliar", "INN0048": "Expositor de Portas", "INN0082": "Expositor de Telhas com Prateleiras Iluminadas", "INN0083": "Expositor de Telhas Tipo Quadro", "INN0081": "Expositor de Telhas Livro 6 P\xE1ginas", "INN0084": "Expositor de Telhas Livro 12 P\xE1ginas" };
+  const ON_PAGE = { "9": ["INN0045", "INN0046"], "10": ["INN0047", "INN0053"], "11": ["INN0050", "INN0052"], "12": ["INN0049", "INN0051"], "13": ["INN0054", "INN0055"], "14": ["INN0080"], "15": ["INN0056", "INN0057"], "16": ["INN0058", "INN0059"], "17": ["INN0079", "INN0061"], "18": ["INN0060", "INN0062"], "19": ["INN0063", "INN0064"], "20": ["INN0065", "INN0066"], "21": ["INN0067", "INN0068"], "22": ["INN0069", "INN0072"], "23": ["INN0099", "INN0070"], "24": ["INN0071"], "25": ["INN0073", "INN0074"], "26": ["INN0075", "INN0076"], "27": ["INN0077", "INN0078"], "28": ["INN0089", "INN0090"], "29": ["INN0091", "INN0092"], "30": ["INN0093"], "32": ["INN0005", "INN0006"], "33": ["INN0007"], "34": ["INN0008", "INN0097"], "35": ["INN0009", "INN0010"], "36": ["INN0096", "INN0011"], "37": ["INN0095", "INN0012"], "38": ["INN0014", "INN0013"], "39": ["INN0015", "INN0016"], "40": ["INN0017", "INN0018"], "41": ["INN0019"], "42": ["INN0020", "INN0021"], "43": ["INN0022", "INN0023"], "44": ["INN0024", "INN0025"], "45": ["INN0026", "INN0027"], "46": ["INN0028", "INN0029"], "47": ["INN0030", "INN0031"], "48": ["INN0032"], "49": ["INN0033", "INN0034"], "50": ["INN0036", "INN0035"], "51": ["INN0037", "INN0038"], "52": ["INN0039", "INN0040"], "53": ["INN0041", "INN0042"], "54": ["INN0043", "INN0044"], "56": ["INN0003", "INN0004"], "58": ["INN0085", "INN0086"], "59": ["INN0087", "INN0088"], "61": ["INN0002", "INN0001"], "62": ["INN0098", "INN0094"], "64": ["INN0048"], "66": ["INN0083", "INN0082"], "67": ["INN0084", "INN0081"] };
+  const WA = "554836450885";
+  let cart = {};
+  try {
+    cart = JSON.parse(localStorage.getItem("innovar-cart") || "{}") || {};
+  } catch (e) {
+    cart = {};
+  }
+  const pageOf = {};
+  for (const p in ON_PAGE) ON_PAGE[p].forEach((c) => pageOf[c] = +p);
+  const save = () => {
+    try {
+      localStorage.setItem("innovar-cart", JSON.stringify(cart));
+    } catch (e) {
+    }
+  };
+  const total = () => Object.values(cart).reduce((a, b) => a + b, 0);
+  $("cartBtn").onclick = $("homeCart").onclick = $("cta").onclick = () => {
+    drawCart2();
+    sheet2(1);
+  };
+  $("toForm").onclick = () => {
+    const n = total();
+    $("sumLine").textContent = "".concat(n, " ").concat(n > 1 ? "expositores selecionados" : "expositor selecionado", ". Preencha para a equipe comercial INNOVAR preparar sua proposta.");
+    sheet2(2);
+  };
+  $("backSel").onclick = () => sheet2(1);
+  $("sheet").addEventListener("click", (e) => {
+    if (e.target.id === "sheet" || e.target.closest("[data-close]")) $("sheet").classList.remove("on");
+  });
+  $("fCel").addEventListener("input", (e) => {
+    let d = e.target.value.replace(/\D/g, "").slice(0, 11);
+    e.target.value = d.length > 10 ? "(".concat(d.slice(0, 2), ") ").concat(d.slice(2, 7), "-").concat(d.slice(7)) : d.length > 6 ? "(".concat(d.slice(0, 2), ") ").concat(d.slice(2, 6), "-").concat(d.slice(6)) : d.length > 2 ? "(".concat(d.slice(0, 2), ") ").concat(d.slice(2)) : d;
+  });
+  $("fCep").addEventListener("input", (e) => {
+    const d = e.target.value.replace(/\D/g, "").slice(0, 8);
+    e.target.value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d;
+  });
+  for (const f2 of document.querySelectorAll("#form input")) f2.addEventListener("input", () => f2.removeAttribute("aria-invalid"));
+  $("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    let bad = null;
+    if (!total()) {
+      sheet2(1);
+      return;
+    }
+    const chk = [["fNome", (v) => v.length > 1], ["fLoja", (v) => v.length > 1], ["fCel", (v) => v.replace(/\D/g, "").length >= 10], ["fMail", (v) => /^\S+@\S+\.\S+$/.test(v)], ["fCep", (v) => v.replace(/\D/g, "").length === 8], ["fCid", (v) => v.length > 1]];
+    for (const [id, ok] of chk) {
+      const good = ok($(id).value.trim());
+      $(id).setAttribute("aria-invalid", !good);
+      if (!good && !bad) bad = id;
+    }
+    if (bad) {
+      $("err").textContent = "Para concluir, preencha os campos destacados: nome, loja, celular com DDD, e-mail, CEP (8 n\xFAmeros) e cidade.";
+      $(bad).focus();
+      return;
+    }
+    $("err").textContent = "";
+    $("waLink").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg2());
+    $("mailLink").href = "mailto:daniela.land@innovar.ind.br?cc=contato@innovar.ind.br&subject=" + encodeURIComponent("Pedido de proposta pelo cat\xE1logo \u2013 " + $("fLoja").value.trim()) + "&body=" + encodeURIComponent(msg2());
+    $("okT").textContent = "Pedido pronto, ".concat($("fNome").value.trim().split(" ")[0], "!");
+    sheet2(3);
+    try {
+      $("waLink").click();
+    } catch (x) {
+    }
+  });
+  $("copy").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(msg2());
+      $("copy").textContent = "Pedido copiado";
+    } catch (e) {
+      $("copy").textContent = "N\xE3o foi poss\xEDvel copiar";
+    }
+  };
+  document.addEventListener("click", (e) => {
+    const g = e.target.closest("[data-pg]");
+    if (g) {
+      const code = g.dataset.pg, pg = +Object.keys(ON_PAGE).find((p) => ON_PAGE[p].includes(code));
+      const c = C.find((x) => x.p.includes(pg));
+      openBook2(c.id);
+      const k = pages.indexOf(pg);
+      if (k >= 0) {
+        i = k;
+        $("under").src = f(pages[i]);
+        ui2();
+      }
+      return;
+    }
+    const a = e.target.closest("[data-add]");
+    if (a) {
+      const c = a.dataset.add;
+      if (cart[c]) delete cart[c];
+      else cart[c] = 1;
+      save();
+      drawCart2();
+      return;
+    }
+    const q = e.target.closest("[data-q]");
+    if (q) {
+      const c = q.dataset.q;
+      cart[c] = (cart[c] || 0) + +q.dataset.d;
+      if (cart[c] <= 0) delete cart[c];
+      save();
+      drawCart2();
+    }
+  });
+  $("cats").innerHTML = C.map((c) => '<button class="cat'.concat(c.all ? " all" : "", '" data-c="').concat(c.id, '"><img src="').concat(t(c.c), '" alt="" loading="lazy"><div><b>').concat(c.n, "</b><span>").concat(c.d, "</span></div></button>")).join("");
+  $("chips").innerHTML = C.map((c) => '<button class="chip" data-c="'.concat(c.id, '">').concat(c.all ? "Tudo" : c.n, "</button>")).join("");
+  let cat = null, pages = [], i = 0, busy = false;
+  const cache = {};
+  const pre = (n) => {
+    if (n && !cache[n]) {
+      cache[n] = new Image();
+      cache[n].src = f(n);
+    }
+  };
+  const DIMS = { "INN0045": ["200", "90", "90"], "INN0046": ["130", "45", "130"], "INN0047": ["140", "90", "120"], "INN0053": ["130", "95", "75"], "INN0050": ["130", "105", "100"], "INN0052": ["130", "105", "100"], "INN0049": ["130", "135", "100"], "INN0051": ["130", "135", "100"], "INN0054": ["140", "90", "140"], "INN0055": ["140", "90", "140"], "INN0080": ["90", "90", "52"], "INN0056": ["26", "40", "92"], "INN0057": ["26", "40", "54"], "INN0058": ["50", "50", "55"], "INN0059": ["50", "50", "55"], "INN0079": ["130", "170", "40"], "INN0061": ["130", "170", "40"], "INN0060": ["130", "170", "40"], "INN0062": ["130", "220", "40"], "INN0063": ["9", "6", "50"], "INN0064": ["24", "12", "50"], "INN0065": ["20", "5", "50"], "INN0066": ["40", "7", "35"], "INN0067": ["90", "220", "100"], "INN0068": ["130", "220", "67"], "INN0069": ["170", "220", "40"], "INN0072": ["130", "220", "40"], "INN0099": ["170", "220", "40"], "INN0070": ["130", "220", "40"], "INN0071": ["130", "220", "50"], "INN0073": ["130", "195", "40"], "INN0074": ["56", "190", "56"], "INN0075": ["240", "220", "102"], "INN0076": ["340", "220", "102"], "INN0077": ["130", "240", "128"], "INN0078": ["75", "160", "100"], "INN0089": ["126", "286", "3"], "INN0090": ["126", "246", "3"], "INN0091": ["106", "206", "3"], "INN0092": ["81", "156", "3"], "INN0093": ["130", "155", "65"], "INN0005": ["130", "220", "60"], "INN0006": ["130", "220", "73"], "INN0007": ["130", "220", "44"], "INN0097": ["130", "220", "40"], "INN0008": ["130", "220", "40"], "INN0009": ["130", "220", "40"], "INN0010": ["130", "220", "40"], "INN0096": ["130", "220", "40"], "INN0011": ["130", "220", "40"], "INN0012": ["130", "220", "40"], "INN0095": ["130", "220", "40"], "INN0013": ["130", "220", "40"], "INN0014": ["130", "220", "40"], "INN0015": ["130", "120", "140"], "INN0016": ["130", "120", "140"], "INN0017": ["130", "110", "140"], "INN0018": ["130", "110", "75"], "INN0019": ["130", "120", "75"], "INN0020": ["130", "155", "70"], "INN0021": ["130", "155", "70"], "INN0022": ["175", "175", "107"], "INN0023": ["175", "120", "107"], "INN0024": ["130", "120", "97"], "INN0025": ["110", "155", "85"], "INN0026": ["110", "140", "84"], "INN0027": ["110", "140", "84"], "INN0028": ["130", "102", "60"], "INN0029": ["130", "100", "65"], "INN0030": ["75", "110", "82"], "INN0031": ["75", "140", "85"], "INN0032": ["75", "220", "82"], "INN0033": ["113", "177", "78"], "INN0034": ["112", "176", "60"], "INN0035": ["60", "120", "60"], "INN0036": ["60", "90", "60"], "INN0037": ["60", "70", "60"], "INN0038": ["60", "120", "60"], "INN0039": ["60", "90", "60"], "INN0040": ["60", "70", "60"], "INN0041": ["50", "155", "50"], "INN0042": ["100", "220", "46"], "INN0043": ["100", "220", "43"], "INN0044": ["100", "220", "43"], "INN0003": ["300", "220", "130"], "INN0004": ["150", "220", "130"], "INN0085": ["114", "123", "11"], "INN0086": ["50", "100", "8"], "INN0087": ["178", "100", "18"], "INN0088": ["100", "100", "18"], "INN0002": ["130", "75", "70"], "INN0001": ["110", "100", "55"], "INN0098": ["200", "75", "90"], "INN0094": ["40", "66", "47"], "INN0048": ["129", "225", "100"], "INN0082": ["80", "220", "49"], "INN0083": ["100", "160", "20"], "INN0081": ["200", "220", "104"], "INN0084": ["300", "220", "102"] };
+  let flips = 0;
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest("[data-c]");
+    if (c) {
+      open2(c.dataset.c);
+      return;
+    }
+    const k = e.target.closest("[data-k]");
+    if (k) go2(+k.dataset.k);
+  });
+  $("coverBtn").onclick = () => open2("completo");
+  $("startBtn").onclick = () => $("linhas").scrollIntoView({ behavior: "smooth" });
+  $("prev").onclick = () => go2(i - 1);
+  $("next").onclick = () => go2(i + 1);
+  $("lback").onclick = () => {
+    $("list").classList.remove("on");
+    document.body.classList.remove("shop");
+    $("home").style.display = "";
+    history.replaceState(null, "", location.pathname + location.search);
+    cat = null;
+  };
+  $("lcart").onclick = () => {
+    drawCart2();
+    sheet2(1);
+  };
+  $("toBook").onclick = () => openBook2(cat.id);
+  $("back").onclick = () => {
+    document.body.classList.remove("shop");
+    $("viewer").classList.remove("on");
+    $("home").style.display = "";
+    history.replaceState(null, "", location.pathname + location.search);
+    cat = null;
+  };
+  addEventListener("keydown", (e) => {
+    if (!cat || $("sheet").classList.contains("on") && e.key !== "Escape") return;
+    if (e.key === "ArrowRight") go2(i + 1);
+    if (e.key === "ArrowLeft") go2(i - 1);
+    if (e.key === "Escape") {
+      if ($("sheet").classList.contains("on")) $("sheet").classList.remove("on");
+      else $("back").click();
+    }
+  });
+  let sx = null, sy = 0;
+  const B = $("book");
+  B.addEventListener("pointerdown", (e) => {
+    sx = e.clientX;
+    sy = e.clientY;
+  });
+  B.addEventListener("pointerup", (e) => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go2(dx < 0 ? i + 1 : i - 1);
+    else if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
+      const R = B.getBoundingClientRect();
+      go2(e.clientX > R.left + R.width / 2 ? i + 1 : i - 1);
+    }
+    sx = null;
+  });
+  const h = location.hash.slice(1);
+  if (C.some((c) => c.id === h)) open2(h);
+  drawCart2();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">var _a;
+const h = (_a = self.claude) == null ? void 0 : _a.hot, $ = (i) => document.getElementById(i), v = (e) => /checkbox|radio/.test(e.type) ? e.checked : e.value, was = {}, t = {}, L = new Promise((r) => addEventListener("DOMContentLoaded", r)).then(() => document.querySelectorAll("input,textarea,select").forEach((e) => {
+  var _a2, _b;
+  if (/^[cr]|-o/.test(e.type) || !/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(["", e.type, e.id, e.name, e.autocomplete, e.ariaLabel, e.placeholder, (_b = (_a2 = e.labels) == null ? void 0 : _a2[0]) == null ? void 0 : _b.textContent, ""].join().replace(/[A-Z]+/g, (c) => " " + c))) was[e.id] = v(e);
+}));
+let n = 0;
+for (const x of ["keydown", "pointerdown"]) addEventListener(x, (e) => e.isTrusted && (n = 0), true);
+addEventListener("input", (e) => {
+  t[e.target.id] = 1;
+  h == null ? void 0 : h.snapshot(() => ({ _: Object.keys(t).filter((i) => i in was && $(i)).map((i) => [i, was[i], v($(i))]), n: n + 1 }));
+}, true);
+h == null ? void 0 : h.ready(async (d) => {
+  var _a2;
+  await L;
+  if ((n = d.n | 0) < 9) (_a2 = d._) == null ? void 0 : _a2.forEach(([i, a, b]) => {
+    const e = $(i), c = e && v(e);
+    if (e && was[i] === a && c !== b) if (b === !!b) e.click();
+    else if (e.value = b, e.value !== b) e.value = c;
+    else for (const x of ["input", "change"]) e.dispatchEvent(new Event(x, { bubbles: true }));
+  });
+});
+</script>
 </body>
 </html>
