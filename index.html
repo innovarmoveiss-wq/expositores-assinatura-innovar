@@ -76,7 +76,7 @@ a{color:inherit}
     <div class="panel"><div class="pin">
       <img class="hlogo" src="logo-lg-w.png" alt="innovar showrooms e expositores">
       <h1>Inteligência industrial aplicada à exposição comercial.</h1>
-      <p>Escolha a linha, folheie o catálogo e monte sua seleção de expositores. A equipe INNOVAR retorna com a proposta.</p>
+      <p>Escolha a linha, toque em <b>Quero este</b> nos expositores que te interessam e peça sua proposta. A equipe INNOVAR retorna com a proposta.</p>
       <ol class="flow"><li>Escolha a linha</li><li>Adicione expositores</li><li>Receba a proposta</li></ol>
       <div class="ctas"><button class="hbtn pulse" id="startBtn">Escolher meu expositor <span aria-hidden="true">→</span></button><button class="hbtn ghost" id="coverBtn">Ver catálogo completo</button></div>
     </div></div>
@@ -84,7 +84,7 @@ a{color:inherit}
   <div class="pick" id="linhas">
     <p class="rot">linhas de expositores</p>
     <h2>Quer ver expositor de quê?</h2>
-    <p class="sub">Toque em uma linha para folhear e escolher.</p>
+    <p class="sub">Toque em uma linha para ver os expositores.</p>
     <div class="cats" id="cats"></div>
   </div>
   <button class="btn" id="homeCart">Ver minha seleção</button>
@@ -130,7 +130,7 @@ a{color:inherit}
 .thumbs button.on{border-color:var(--gold);opacity:1}
 .thumbs img{display:block;width:74px;height:53px;object-fit:cover;border-radius:2px}
 .vfoot{text-align:center;font:12px/1.4 var(--mono);color:#8D9598;margin:12px 0 0}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--navy2);border-top:1px solid rgba(223,236,242,.12);padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+.dock{color:#fff;position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--navy2);border-top:1px solid rgba(223,236,242,.12);padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
 .din{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .dtx{flex:1;line-height:1.25}.dtx b{display:block;font-size:15px}.dtx span{font:12px/1.3 var(--mono);color:#B9C4CA}
 @media(max-width:420px){.dtx span{display:none}.dtx b{font-size:14px}}
@@ -211,14 +211,69 @@ input[aria-invalid=true]{border-color:#c0392b}
     <div class="thumbs" id="thumbs"></div>
     <p class="vfoot">innovar · (48) 3645-0885 · @innovarsolucoeseespacos</p>
   </div>
-  <div class="dock" id="dock"><div class="din"><div class="dtx" id="dockTx"><b>Escolha seus expositores</b><span>toque em + nos itens da página</span></div><button class="hbtn" id="cta">Pedir proposta <span aria-hidden="true">→</span></button></div></div>
 </section>
+
+<style>
+#list{display:none;min-height:100vh;background:var(--bg);color:var(--ink);padding-bottom:96px}
+#list.on{display:block}
+.lbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+.lbar .bar{padding:10px 12px}
+.lchips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px;max-width:1240px;margin:0 auto;scrollbar-width:none}
+.lin{max-width:1100px;margin:0 auto;padding:22px 14px 10px}
+.lin h2{font-size:clamp(26px,6vw,38px);font-weight:600;margin:0 0 6px;line-height:1.08}
+.lin .sub{margin:0;color:var(--mute);font-size:16px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none;font:13px/1.3 var(--mono);color:var(--mute)}
+.steps li{background:#fff;border:1px solid var(--g1);border-radius:99px;padding:6px 12px}
+.steps li b{color:var(--gold2);font-weight:400}
+.pgrid{max-width:1100px;margin:0 auto;padding:12px 14px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.pc{background:#fff;border:2px solid var(--g1);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
+.pc.in{border-color:var(--gold)}
+.pc .ph{background:#fff;height:230px;display:flex;align-items:center;justify-content:center;padding:14px;position:relative}
+.pc .ph img{max-width:100%;max-height:100%;object-fit:contain}
+.pc .ok{position:absolute;top:10px;right:10px;background:var(--gold);color:#fff;border-radius:99px;font:12px/1 var(--mono);padding:7px 10px;display:none}
+.pc.in .ok{display:block}
+.pc .bd{padding:12px 14px 14px;border-top:1px solid var(--g1);display:flex;flex-direction:column;gap:4px;flex:1}
+.pc h3{margin:0;font-size:18px;font-weight:600;line-height:1.2}
+.pc .cd{font:12px/1.4 var(--mono);color:var(--mute)}
+.pc .dm{font:13px/1.4 var(--mono);color:var(--ink)}
+.pc .act{margin-top:10px;display:flex;gap:8px;align-items:center}
+.qbtn{flex:1;border:0;border-radius:99px;background:var(--gold);color:#fff;font-weight:600;font-size:17px;min-height:52px}
+.qbtn:active{transform:scale(.98)}
+.qs{flex:1;display:flex;align-items:center;justify-content:space-between;background:#FFF6E6;border:1.5px solid var(--gold);border-radius:99px;padding:4px}
+.qs button{width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:#fff;font-size:22px;font-weight:700}
+.qs output{font-weight:700;font-size:17px;text-align:center;flex:1}
+.qs output small{display:block;font:11px/1 var(--mono);color:var(--mute);font-weight:400}
+.vp{background:none;border:0;color:var(--mute);font:12px/1.3 var(--mono);text-decoration:underline;padding:8px 2px;min-height:44px}
+.lmore{max-width:1100px;margin:0 auto;padding:4px 14px 30px;text-align:center}
+.lmore button{background:#fff;border:1.5px solid var(--g2);color:var(--ink);border-radius:99px;min-height:48px;padding:0 22px;font-size:15px;font-weight:600}
+.dock{display:none}
+body.shop .dock{display:block}
+</style>
+<section id="list" aria-label="Expositores da linha">
+  <div class="lbar">
+    <div class="bar">
+      <button class="ib" id="lback" aria-label="Voltar às linhas">← Linhas</button>
+      <img src="logo-lg-w.png" alt="innovar" style="height:22px;width:auto;flex:none" class="vlogo">
+      <div class="t" id="ltitle">Linha<small id="lcount"></small></div>
+      <button class="ib cartb" id="lcart" aria-label="Minha seleção">Seleção<em id="lbadge">0</em></button>
+    </div>
+    <div class="lchips" id="lchips"></div>
+  </div>
+  <div class="lin">
+    <h2 id="lh">Expositores</h2>
+    <p class="sub">Role para baixo e toque em <b>Quero este</b> nos expositores que te interessam.</p>
+    <ol class="steps"><li><b>1</b> toque em Quero este</li><li><b>2</b> ajuste a quantidade</li><li><b>3</b> toque em Pedir proposta</li></ol>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+  <div class="lmore"><button id="toBook">Folhear o catálogo desta linha</button></div>
+</section>
+  <div class="dock" id="dock"><div class="din"><div class="dtx" id="dockTx"><b>Escolha seus expositores</b><span>toque em Quero este nos expositores</span></div><button class="hbtn" id="cta">Pedir proposta <span aria-hidden="true">→</span></button></div></div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="spanel">
     <div id="step1">
       <div class="ph"><h3 id="shT">Minha seleção</h3><button class="x" data-close aria-label="Fechar">×</button></div>
-      <p class="sub">Toque em “Adicionar” nos expositores do catálogo. Depois, um cadastro rápido e a equipe INNOVAR retorna com a proposta.</p>
+      <p class="sub">Confira os expositores e as quantidades. Depois é só um cadastro rápido, e a equipe INNOVAR retorna com a proposta.</p>
       <div id="lines"></div>
       <div style="display:grid;gap:10px;margin-top:14px">
         <button class="btn" id="toForm">Continuar para o cadastro</button>
@@ -288,12 +343,12 @@ function drawPick(){
   el.innerHTML=codes.length?codes.map(c=>cart[c]?`<div class="add in"><i>✓</i><span>${NAMES[c]}<small>${c} · quantidade</small></span><div class="pq"><button data-q="${c}" data-d="-1" aria-label="Diminuir">−</button><output>${cart[c]}</output><button data-q="${c}" data-d="1" aria-label="Aumentar">+</button></div></div>`:`<button class="add" data-add="${c}"><i>+</i><span>Adicionar: ${NAMES[c]}<small>${c}</small></span></button>`).join(''):'<span class="none">Folheie até um expositor e toque em Adicionar para montar sua seleção.</span>';
 }
 function drawCart(){
-  const n=total();$('badge').textContent=n;
+  const n=total();$('badge').textContent=n;if($('lbadge'))$('lbadge').textContent=n;if($('list').classList.contains('on'))refreshCards();
   $('homeCart').textContent=`Ver minha seleção (${n})`;$('homeCart').classList.toggle('on',n>0);
   const ks=Object.keys(cart);
-  $('lines').innerHTML=ks.length?ks.map(c=>`<div class="line"><img src="${t(pageOf[c])}" alt=""><div><b>${NAMES[c]}</b><span>${c}</span></div><div class="qty"><button data-q="${c}" data-d="-1" aria-label="Diminuir">−</button><output>${cart[c]}</output><button data-q="${c}" data-d="1" aria-label="Aumentar">+</button></div></div>`).join(''):'<p class="empty">Nenhum expositor ainda. Folheie o catálogo e toque em “Adicionar”.</p>';
+  $('lines').innerHTML=ks.length?ks.map(c=>`<div class="line"><img src="prod/${c}.jpg" alt="" style="object-fit:contain;background:#fff"><div><b>${NAMES[c]}</b><span>${c}</span></div><div class="qty"><button data-q="${c}" data-d="-1" aria-label="Diminuir">−</button><output>${cart[c]}</output><button data-q="${c}" data-d="1" aria-label="Aumentar">+</button></div></div>`).join(''):'<p class="empty">Nenhum expositor ainda. Toque em “Quero este” nos expositores que te interessam.</p>';
   $('toForm').disabled=!ks.length;
-  $('dockTx').innerHTML=n?`<b>${n} ${n>1?'expositores escolhidos':'expositor escolhido'}</b><span>continue escolhendo ou peça a proposta</span>`:'<b>Escolha seus expositores</b><span>toque em + nos itens da página</span>';
+  $('dockTx').innerHTML=n?`<b>${n} ${n>1?'expositores escolhidos':'expositor escolhido'}</b><span>continue escolhendo ou peça a proposta</span>`:'<b>Escolha seus expositores</b><span>toque em Quero este nos expositores</span>';
   $('cta').disabled=!n;$('cta').classList.toggle('pulse',n>0);
   drawPick();
 }
@@ -328,6 +383,7 @@ $('form').addEventListener('submit',e=>{
 });
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg());$('copy').textContent='Pedido copiado'}catch(e){$('copy').textContent='Não foi possível copiar'}};
 document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-pg]');if(g){const code=g.dataset.pg,pg=+Object.keys(ON_PAGE).find(p=>ON_PAGE[p].includes(code));const c=C.find(x=>x.p.includes(pg));openBook(c.id);const k=pages.indexOf(pg);if(k>=0){i=k;$('under').src=f(pages[i]);ui()}return}
   const a=e.target.closest('[data-add]');if(a){const c=a.dataset.add;if(cart[c])delete cart[c];else cart[c]=1;save();drawCart();return}
   const q=e.target.closest('[data-q]');if(q){const c=q.dataset.q;cart[c]=(cart[c]||0)+ +q.dataset.d;if(cart[c]<=0)delete cart[c];save();drawCart()}
 });
@@ -336,7 +392,8 @@ $('cats').innerHTML=C.map(c=>`<button class="cat${c.all?' all':''}" data-c="${c.
 $('chips').innerHTML=C.map(c=>`<button class="chip" data-c="${c.id}">${c.all?'Tudo':c.n}</button>`).join('');
 let cat=null,pages=[],i=0,busy=false;
 const cache={};const pre=n=>{if(n&&!cache[n]){cache[n]=new Image();cache[n].src=f(n)}};
-function open(id,keep){
+function openBook(id,keep){
+  document.body.classList.add('shop');$('list').classList.remove('on');
   cat=C.find(c=>c.id===id)||C[7];
   pages=cat.all?cat.p:[1,...cat.p,69];
   i=keep&&keep<pages.length?keep:(cat.all?0:1);flips=0;$('hint').classList.remove('off');
@@ -348,6 +405,27 @@ function open(id,keep){
   ui();scrollTo(0,0);
   if(location.hash!=='#'+cat.id)history.replaceState(null,'','#'+cat.id);
 }
+const DIMS={"INN0045": ["200", "90", "90"], "INN0046": ["130", "45", "130"], "INN0047": ["140", "90", "120"], "INN0053": ["130", "95", "75"], "INN0050": ["130", "105", "100"], "INN0052": ["130", "105", "100"], "INN0049": ["130", "135", "100"], "INN0051": ["130", "135", "100"], "INN0054": ["140", "90", "140"], "INN0055": ["140", "90", "140"], "INN0080": ["90", "90", "52"], "INN0056": ["26", "40", "92"], "INN0057": ["26", "40", "54"], "INN0058": ["50", "50", "55"], "INN0059": ["50", "50", "55"], "INN0079": ["130", "170", "40"], "INN0061": ["130", "170", "40"], "INN0060": ["130", "170", "40"], "INN0062": ["130", "220", "40"], "INN0063": ["9", "6", "50"], "INN0064": ["24", "12", "50"], "INN0065": ["20", "5", "50"], "INN0066": ["40", "7", "35"], "INN0067": ["90", "220", "100"], "INN0068": ["130", "220", "67"], "INN0069": ["170", "220", "40"], "INN0072": ["130", "220", "40"], "INN0099": ["170", "220", "40"], "INN0070": ["130", "220", "40"], "INN0071": ["130", "220", "50"], "INN0073": ["130", "195", "40"], "INN0074": ["56", "190", "56"], "INN0075": ["240", "220", "102"], "INN0076": ["340", "220", "102"], "INN0077": ["130", "240", "128"], "INN0078": ["75", "160", "100"], "INN0089": ["126", "286", "3"], "INN0090": ["126", "246", "3"], "INN0091": ["106", "206", "3"], "INN0092": ["81", "156", "3"], "INN0093": ["130", "155", "65"], "INN0005": ["130", "220", "60"], "INN0006": ["130", "220", "73"], "INN0007": ["130", "220", "44"], "INN0097": ["130", "220", "40"], "INN0008": ["130", "220", "40"], "INN0009": ["130", "220", "40"], "INN0010": ["130", "220", "40"], "INN0096": ["130", "220", "40"], "INN0011": ["130", "220", "40"], "INN0012": ["130", "220", "40"], "INN0095": ["130", "220", "40"], "INN0013": ["130", "220", "40"], "INN0014": ["130", "220", "40"], "INN0015": ["130", "120", "140"], "INN0016": ["130", "120", "140"], "INN0017": ["130", "110", "140"], "INN0018": ["130", "110", "75"], "INN0019": ["130", "120", "75"], "INN0020": ["130", "155", "70"], "INN0021": ["130", "155", "70"], "INN0022": ["175", "175", "107"], "INN0023": ["175", "120", "107"], "INN0024": ["130", "120", "97"], "INN0025": ["110", "155", "85"], "INN0026": ["110", "140", "84"], "INN0027": ["110", "140", "84"], "INN0028": ["130", "102", "60"], "INN0029": ["130", "100", "65"], "INN0030": ["75", "110", "82"], "INN0031": ["75", "140", "85"], "INN0032": ["75", "220", "82"], "INN0033": ["113", "177", "78"], "INN0034": ["112", "176", "60"], "INN0035": ["60", "120", "60"], "INN0036": ["60", "90", "60"], "INN0037": ["60", "70", "60"], "INN0038": ["60", "120", "60"], "INN0039": ["60", "90", "60"], "INN0040": ["60", "70", "60"], "INN0041": ["50", "155", "50"], "INN0042": ["100", "220", "46"], "INN0043": ["100", "220", "43"], "INN0044": ["100", "220", "43"], "INN0003": ["300", "220", "130"], "INN0004": ["150", "220", "130"], "INN0085": ["114", "123", "11"], "INN0086": ["50", "100", "8"], "INN0087": ["178", "100", "18"], "INN0088": ["100", "100", "18"], "INN0002": ["130", "75", "70"], "INN0001": ["110", "100", "55"], "INN0098": ["200", "75", "90"], "INN0094": ["40", "66", "47"], "INN0048": ["129", "225", "100"], "INN0082": ["80", "220", "49"], "INN0083": ["100", "160", "20"], "INN0081": ["200", "220", "104"], "INN0084": ["300", "220", "102"]};
+function prodsOf(c){const out=[];(c.all?C.slice(0,7).flatMap(x=>x.p):c.p).forEach(p=>(ON_PAGE[p]||[]).forEach(code=>out.push(code)));return out}
+function open(id){
+  cat=C.find(c=>c.id===id)||C[7];
+  if(cat.all){openBook('completo');return}
+  document.body.classList.add('shop');
+  $('home').style.display='none';$('viewer').classList.remove('on');$('list').classList.add('on');
+  $('ltitle').firstChild.nodeValue=cat.n;
+  const ps=prodsOf(cat);$('lcount').textContent=ps.length+' expositores';
+  $('lh').textContent='Expositores para '+cat.n.toLowerCase();
+  $('lchips').innerHTML=C.slice(0,7).map(c=>`<button class="chip${c.id===cat.id?' on':''}" data-c="${c.id}">${c.n}</button>`).join('');
+  $('pgrid').innerHTML=ps.map(cardHTML).join('');
+  document.querySelector('#lchips .chip.on')?.scrollIntoView({inline:'center',block:'nearest'});
+  scrollTo(0,0);
+  if(location.hash!=='#'+cat.id)history.replaceState(null,'','#'+cat.id);
+}
+function cardHTML(c){
+  const d=DIMS[c]||[];const q=cart[c]||0;
+  return `<article class="pc${q?' in':''}" id="pc-${c}"><div class="ph"><img src="prod/${c}.jpg" alt="${NAMES[c]}" loading="lazy"><span class="ok">✓ escolhido</span></div><div class="bd"><h3>${NAMES[c]}</h3><span class="cd">${c}</span>${d.length===3?`<span class="dm">L ${d[0]} · A ${d[1]} · P ${d[2]} cm</span>`:''}<div class="act">${q?`<div class="qs"><button data-q="${c}" data-d="-1" aria-label="Diminuir">−</button><output>${q}<small>quantidade</small></output><button data-q="${c}" data-d="1" aria-label="Aumentar">+</button></div>`:`<button class="qbtn" data-add="${c}">Quero este</button>`}</div><button class="vp" data-pg="${c}">ver detalhes no catálogo</button></div></article>`;
+}
+function refreshCards(){document.querySelectorAll('.pc').forEach(el=>{const c=el.id.slice(3);const n=document.createElement('div');n.innerHTML=cardHTML(c);el.replaceWith(n.firstElementChild)})}
 function ui(){
   $('title').firstChild.nodeValue=cat.n.replace('Ver catálogo completo','Catálogo completo');
   $('count').textContent=`Página ${i+1} de ${pages.length}`;
@@ -377,7 +455,10 @@ document.addEventListener('click',e=>{
 $('coverBtn').onclick=()=>open('completo');
 $('startBtn').onclick=()=>$('linhas').scrollIntoView({behavior:'smooth'});
 $('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);
-$('back').onclick=()=>{$('viewer').classList.remove('on');$('home').style.display='';history.replaceState(null,'',location.pathname+location.search);cat=null};
+$('lback').onclick=()=>{$('list').classList.remove('on');document.body.classList.remove('shop');$('home').style.display='';history.replaceState(null,'',location.pathname+location.search);cat=null};
+$('lcart').onclick=()=>{drawCart();sheet(1)};
+$('toBook').onclick=()=>openBook(cat.id);
+$('back').onclick=()=>{document.body.classList.remove('shop');$('viewer').classList.remove('on');$('home').style.display='';history.replaceState(null,'',location.pathname+location.search);cat=null};
 addEventListener('keydown',e=>{if(!cat||($('sheet').classList.contains('on')&&e.key!=='Escape'))return;if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);if(e.key==='Escape'){if($('sheet').classList.contains('on'))$('sheet').classList.remove('on');else $('back').click()}});
 let sx=null,sy=0;const B=$('book');
 B.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
