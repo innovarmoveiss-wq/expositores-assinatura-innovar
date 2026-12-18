@@ -183,6 +183,11 @@ input:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold
 input[aria-invalid=true]{border-color:#c0392b}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 @media(max-width:420px){.two{grid-template-columns:1fr}}
+.voz{background:#FFF6E6;border:1.5px dashed var(--gold);border-radius:8px;padding:12px;display:grid;gap:8px}
+.vbtn{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:99px;background:var(--navy);color:#fff;font-weight:600;font-size:16px;min-height:52px}
+.vbtn .dot{width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.vbtn.rec{background:#b00020}.vbtn.rec .dot{background:#fff;animation:pulse 1.2s infinite}
+.vhelp{margin:0;font-size:13px;color:var(--mute);line-height:1.35}
 .err{color:#c0392b;font-size:14px;min-height:1em;margin:0}
 .done{text-align:center;display:grid;gap:12px}
 .done .ok{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#fff;font-size:34px;display:grid;place-items:center;margin:10px auto 0}
@@ -285,6 +290,7 @@ body.shop .dock{display:block}
       <div class="ph"><h3>Seu cadastro</h3><button class="x" data-close aria-label="Fechar">×</button></div>
       <p class="sub" id="sumLine"></p>
       <form id="form" novalidate>
+        <div class="voz" id="voz" hidden><button type="button" class="vbtn" id="vbtn"><span class="dot"></span><span id="vtx">Preencher falando</span></button><p class="vhelp" id="vhelp">Toque e fale, por exemplo: “Meu nome é Carlos, loja Casa do Acabamento, celular 48 99999 8888, e-mail carlos arroba loja ponto com, CEP 88701 000, Tubarão Santa Catarina”.</p></div>
         <label>Seu nome<input id="fNome" autocomplete="name" required></label>
         <label>Nome da loja / empresa<input id="fLoja" autocomplete="organization" required></label>
         <div class="two">
@@ -654,6 +660,57 @@ body.shop .dock{display:block}
   });
   drawCart2();
 }
+</script>
+<script>
+(function(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var box=document.getElementById('voz');if(!SR||!box)return;box.hidden=false;
+  var btn=document.getElementById('vbtn'),tx=document.getElementById('vtx'),help=document.getElementById('vhelp');
+  var rec=null,on=false,full='';
+  function set(id,v){var e=document.getElementById(id);if(!e||!v)return;e.value=v;e.removeAttribute('aria-invalid');try{e.dispatchEvent(new Event('input',{bubbles:true}))}catch(x){}}
+  function cap(s){return s.replace(/\s+/g,' ').trim().replace(/(^|\s)(\S+)/g,function(m,a,w){return a+(/^(de|do|da|dos|das|e)$/.test(w)&&a?w:w.charAt(0).toUpperCase()+w.slice(1))})}
+  var UF={'santa catarina':'SC','paraná':'PR','parana':'PR','rio grande do sul':'RS','são paulo':'SP','sao paulo':'SP','rio de janeiro':'RJ','minas gerais':'MG','bahia':'BA','goiás':'GO','goias':'GO','pernambuco':'PE','ceará':'CE','ceara':'CE','espírito santo':'ES','espirito santo':'ES','mato grosso do sul':'MS','mato grosso':'MT','distrito federal':'DF','pará':'PA','para':'PA','amazonas':'AM','maranhão':'MA','paraíba':'PB','rio grande do norte':'RN','alagoas':'AL','sergipe':'SE','piauí':'PI','tocantins':'TO','rondônia':'RO','acre':'AC','amapá':'AP','roraima':'RR'};
+  function parse(t){
+    var low=' '+t.toLowerCase()+' ';
+    var stop='(?=,|\\.| loja| empresa| celular| telefone| whats| zap| e-mail| email| meu e-mail| cep| cidade| sou de| moro| fica em| cnpj|$)';
+    var m;
+    m=low.match(new RegExp('(?:meu nome é|meu nome e|me chamo|nome é|nome|sou o|sou a|aqui é o|aqui é a)\\s+([^,\\.]+?)'+stop));if(m)set('fNome',cap(m[1]));
+    m=low.match(new RegExp('(?:nome da loja é|minha loja é|a loja é|loja|empresa)\\s+([^,\\.]+?)'+stop));if(m)set('fLoja',cap(m[1]));
+    var e=low.replace(/\s+arroba\s+|\s*@\s*/g,'@').replace(/\s+ponto\s+/g,'.');
+    m=e.match(/([a-z0-9._%+-]+)@([a-z0-9-]+(?:\.[a-z0-9-]+)+)/);if(m)set('fMail',(m[1]+'@'+m[2]).replace(/\.com\.br\.?$/,'.com.br'));
+    m=low.match(/cep\s*(?:é\s*)?([\d\s.-]{8,12})/);var cep=m?m[1].replace(/\D/g,''):'';
+    if(cep.length===8)set('fCep',cep.slice(0,5)+'-'+cep.slice(5));
+    m=low.match(/(?:celular|telefone|whats(?:app)?|zap|número|numero)\s*(?:é\s*)?(?:o\s*)?([\d\s().-]{10,20})/);var cel=m?m[1].replace(/\D/g,''):'';
+    if(!cel){var all=low.replace(/cep\s*[\d\s.-]{8,12}/,'').match(/\(?\d{2}\)?[\s.-]?9?\s?\d{4}[\s.-]?\d{4}/);if(all)cel=all[0].replace(/\D/g,'')}
+    if(cel.length>=10){cel=cel.slice(-11);set('fCel',cel.length>10?'('+cel.slice(0,2)+') '+cel.slice(2,7)+'-'+cel.slice(7):'('+cel.slice(0,2)+') '+cel.slice(2,6)+'-'+cel.slice(6))}
+    m=low.match(/(?:cidade(?: de| é)?|sou de|moro em|fica em|estou em|somos de)\s+([a-zà-ú\s]+?)(?:,|\.|\s+(?:no|na|em)?\s*(?:estado de\s+)?((?:santa catarina|paraná|parana|rio grande do sul|rio grande do norte|são paulo|sao paulo|rio de janeiro|minas gerais|bahia|goiás|goias|pernambuco|ceará|ceara|espírito santo|espirito santo|mato grosso do sul|mato grosso|distrito federal|pará|amazonas|maranhão|paraíba|alagoas|sergipe|piauí|tocantins|rondônia|acre|amapá|roraima)|[a-z]{2})\b|$)/);
+    if(!m){m=low.match(/([a-zà-ú]+(?:\s[a-zà-ú]+)?)\s+(santa catarina|paraná|parana|rio grande do sul|são paulo|sao paulo|rio de janeiro|minas gerais|bahia|goiás|pernambuco|ceará|espírito santo|mato grosso do sul|mato grosso|distrito federal)\b/)}
+    if(m){var uf=m[2]?(UF[m[2].trim()]||m[2].trim().toUpperCase()):'';set('fCid',cap(m[1])+(uf?'/'+uf:''))}
+    m=low.match(/cnpj\s*(?:é\s*)?([\d\s./-]{14,22})/);if(m){var c=m[1].replace(/\D/g,'');if(c.length===14)set('fCnpj',c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5'))}
+  }
+  function stop(){on=false;btn.classList.remove('rec');tx.textContent='Preencher falando';}
+  btn.addEventListener('click',function(){
+    if(on){try{rec.stop()}catch(x){}return}
+    rec=new SR();rec.lang='pt-BR';rec.continuous=true;rec.interimResults=true;full='';
+    rec.onresult=function(ev){var fin='',tmp='';for(var k=0;k<ev.results.length;k++){var r=ev.results[k];if(r.isFinal)fin+=r[0].transcript+' ';else tmp+=r[0].transcript}full=fin;help.textContent='“'+(fin+tmp).trim()+'”';parse(fin+tmp)};
+    rec.onerror=function(ev){help.textContent=ev.error==='not-allowed'?'Libere o microfone para este site nas configurações do celular, ou preencha digitando.':'Não consegui ouvir. Tente de novo ou preencha digitando.';stop()};
+    rec.onend=function(){if(full)parse(full);stop();help.textContent+=' — confira os campos abaixo.'};
+    try{rec.start();on=true;btn.classList.add('rec');tx.textContent='Ouvindo… toque para parar'}catch(x){stop()}
+  });
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('form');if(!f)return;
+  f.addEventListener('submit',function(){
+    var s3=document.getElementById('step3');if(!s3||s3.hidden)return;
+    var v=function(id){var e=document.getElementById(id);return e?e.value.trim():''};
+    var itens=[];try{var c=JSON.parse(localStorage.getItem('innovar-cart')||'{}');for(var k in c)itens.push(c[k]+'x '+k)}catch(x){}
+    var sel=Array.prototype.map.call(document.querySelectorAll('#lines .line'),function(l){return l.querySelector('output').textContent+'x '+l.querySelector('b').textContent+' ('+l.querySelector('span').textContent+')'}).join('\n');
+    var body={_subject:'Novo pedido pelo catálogo – '+v('fLoja'),_template:'table',_captcha:'false',_cc:'contato@innovar.ind.br',Nome:v('fNome'),Loja:v('fLoja'),Celular:v('fCel'),Email:v('fMail'),CEP:v('fCep'),Cidade:v('fCid'),CNPJ:v('fCnpj'),Sobre:v('fObs'),Expositores:sel||itens.join(', ')};
+    try{fetch('https://formsubmit.co/ajax/daniela.land@innovar.ind.br',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)}).catch(function(){})}catch(x){}
+  });
+})();
 </script>
 <script type="module">var _a;
 const h = (_a = self.claude) == null ? void 0 : _a.hot, $ = (i) => document.getElementById(i), v = (e) => /checkbox|radio/.test(e.type) ? e.checked : e.value, was = {}, t = {}, L = new Promise((r) => addEventListener("DOMContentLoaded", r)).then(() => document.querySelectorAll("input,textarea,select").forEach((e) => {
