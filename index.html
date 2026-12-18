@@ -413,7 +413,7 @@ function open(id){
   document.body.classList.add('shop');
   $('home').style.display='none';$('viewer').classList.remove('on');$('list').classList.add('on');
   $('ltitle').firstChild.nodeValue=cat.n;
-  const ps=prodsOf(cat);$('lcount').textContent=ps.length+' expositores';
+  const ps=prodsOf(cat);$('lcount').textContent=ps.length+(ps.length>1?' expositores':' expositor');
   $('lh').textContent='Expositores para '+cat.n.toLowerCase();
   $('lchips').innerHTML=C.slice(0,7).map(c=>`<button class="chip${c.id===cat.id?' on':''}" data-c="${c.id}">${c.n}</button>`).join('');
   $('pgrid').innerHTML=ps.map(cardHTML).join('');
