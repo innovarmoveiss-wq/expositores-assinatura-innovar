@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INNOVAR Showroom e Expositores</title>
+<meta name="claude:search" content="Catálogo interativo de expositores INNOVAR em formato de livro que folheia. O visitante escolhe a categoria (revestimentos e pisos, louças e metais, funcional, quadros iluminados, escritório, portas, telhas ou catálogo completo) e passa as páginas com toque, arraste ou setas; adiciona expositores a uma seleção (carrinho) e conclui com um cadastro rápido enviado por WhatsApp para pedir orçamento. Visual grafite, azul-gelo e dourado da marca INNOVAR, como um flipbook digital.">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta property="og:title" content="INNOVAR Showroom e Expositores">
+<meta property="og:description" content="Catálogo interativo de expositores INNOVAR: escolha a linha, folheie e peça sua proposta.">
+<meta property="og:image" content="thumb.jpg">
+<meta name="description" content="Catálogo interativo de expositores INNOVAR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#262F34;--navy2:#1E252A;--gold:#D59B2F;--gold2:#B07E1F;--bg:#F5FAFF;--card:#FFFFFF;--ink:#262F34;--mute:#5E676C;--g1:#DFECF2;--g2:#B9C4CA;--g3:#8D9598;--g4:#464B4E;--sans:'Helvetica Neue',Helvetica,Arial,sans-serif;--mono:'Fragment Mono',ui-monospace,Menlo,monospace}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 var(--sans);overflow-x:clip}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{min-height:100svh;display:flex;flex-direction:column}
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.hph{position:relative;height:clamp(260px,52vw,520px);overflow:hidden}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 1.6s ease-out both}
+.lam{position:absolute;right:0;top:0;bottom:0;width:clamp(60px,12vw,150px);display:flex}
+.lam i{flex:1;display:block}
+.panel{position:relative;margin-top:-56px;background:var(--navy);clip-path:polygon(0 56px,calc(100% - 140px) 56px,calc(100% - 84px) 0,100% 0,100% 100%,0 100%);padding:80px clamp(18px,5vw,64px) 40px}
+.pin{max-width:1100px;margin:0 auto}
+.hlogo{display:block;width:clamp(240px,46vw,420px);height:auto;margin-bottom:28px}
+.hero h1{font-weight:600;font-size:clamp(30px,6vw,52px);line-height:1.08;margin:0 0 12px;letter-spacing:-.01em}
+.hero p{margin:0;color:#DFECF2;max-width:36em;font-size:17px;line-height:1.4}
+.flow{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;font:13px/1.3 var(--mono);color:#DFECF2;max-width:640px}
+.flow li{display:flex;align-items:center;gap:8px;flex:1 1 160px;position:relative;padding-right:12px}
+.flow li::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--gold);flex:none}
+.flow li:first-child::before,.flow li:last-child::before{background:var(--gold)}
+.flow li:not(:last-child)::after{content:"";flex:1;height:1px;background:rgba(223,236,242,.35);min-width:16px}
+@media(max-width:560px){.flow{flex-direction:column;gap:0}.flow li{flex:none;padding:0 0 14px;position:relative}.flow li:not(:last-child)::after{position:absolute;left:5px;top:14px;bottom:0;width:1px;height:auto;min-width:0;flex:none}}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.hbtn{background:var(--gold);color:#fff;border:0;border-radius:99px;min-height:50px;padding:0 26px;font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:10px}
+.hbtn:hover,.hbtn:focus-visible{background:var(--gold2);outline:none}
+.hbtn.ghost{background:none;border:1.5px solid rgba(223,236,242,.5);color:#fff}
+.hbtn.ghost:hover{background:rgba(255,255,255,.08)}
+.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(213,155,47,.55)}60%{box-shadow:0 0 0 12px rgba(213,155,47,0)}}
+@keyframes zoom{from{transform:scale(1.06)}to{transform:none}}
+.rot{font:12px/1.3 var(--mono);letter-spacing:.08em;color:var(--gold2);margin:0 0 10px}
+.pick{max-width:1100px;margin:0 auto;padding:36px 16px 40px;width:100%;scroll-margin-top:10px}
+.pick h2{font-size:clamp(26px,5vw,40px);font-weight:600;margin:0 0 6px;line-height:1.08;letter-spacing:-.01em}
+.pick .sub{color:var(--mute);margin:0 0 20px;font-size:16px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.cat{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--g1);border-radius:4px;padding:10px 14px 10px 10px;min-height:82px;transition:transform .15s,border-color .15s}
+.cat::after{content:"›";color:var(--gold);font-size:26px;line-height:1}
+.cat:hover,.cat:focus-visible{transform:translateY(-2px);border-color:var(--gold);outline:none}
+.cat img{width:92px;height:64px;object-fit:cover;object-position:78% 50%;border-radius:2px;background:var(--g1)}
+.cat b{display:block;font-size:17px;font-weight:600;line-height:1.2}
+.cat span{font:12px/1.35 var(--mono);color:var(--mute)}
+.cat.all img{object-position:20% 50%}
+.cat.all{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cat.all span{color:var(--gold)}
+.foot{margin-top:auto;background:var(--navy);color:#B9C4CA;text-align:center;font:12px/1.5 var(--mono);padding:20px}
+</style>
+<section id="home">
+  <div class="hero">
+    <div class="hph">
+      <img class="hbg" src="hero2.jpg" alt="Showroom de louças e metais com expositores INNOVAR">
+      <div class="lam" aria-hidden="true"><i style="background:#DFECF2"></i><i style="background:#B9C4CA"></i><i style="background:#8D9598"></i><i style="background:#646C70"></i><i style="background:#464B4E"></i></div>
+    </div>
+    <div class="panel"><div class="pin">
+      <img class="hlogo" src="logo-lg-w.png" alt="innovar showrooms e expositores">
+      <h1>Inteligência industrial aplicada à exposição comercial.</h1>
+      <p>Escolha a linha, folheie o catálogo e monte sua seleção de expositores. A equipe INNOVAR retorna com a proposta.</p>
+      <ol class="flow"><li>Escolha a linha</li><li>Adicione expositores</li><li>Receba a proposta</li></ol>
+      <div class="ctas"><button class="hbtn pulse" id="startBtn">Escolher meu expositor <span aria-hidden="true">→</span></button><button class="hbtn ghost" id="coverBtn">Ver catálogo completo</button></div>
+    </div></div>
+  </div>
+  <div class="pick" id="linhas">
+    <p class="rot">linhas de expositores</p>
+    <h2>Quer ver expositor de quê?</h2>
+    <p class="sub">Toque em uma linha para folhear e escolher.</p>
+    <div class="cats" id="cats"></div>
+  </div>
+  <button class="btn" id="homeCart">Ver minha seleção</button>
+  <div class="foot">innovar · showrooms e expositores · armazém, sc · innovar.ind.br · @innovarsolucoeseespacos</div>
+</section>
+
+<style>
+#viewer{display:none;min-height:100svh;flex-direction:column;background:var(--navy);color:#fff;padding-bottom:84px}
+#viewer.on{display:flex}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 12px;max-width:1240px;width:100%;margin:0 auto}
+@media(max-width:520px){.vlogo{display:none}}
+.bar .t{flex:1;font-weight:600;font-size:15px;line-height:1.2}
+.bar .t small{display:block;color:var(--gold);font:12px/1.4 var(--mono)}
+.ib{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:99px;min-width:44px;height:44px;padding:0 12px;font-size:14px}
+.ib:hover,.ib:focus-visible{background:rgba(255,255,255,.2);outline:2px solid var(--gold)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;max-width:1240px;width:100%;margin:0 auto;scrollbar-width:none}
+.chip{flex:none;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;border-radius:99px;padding:8px 16px;font-size:14px;font-weight:500;min-height:40px}
+.chip.on{background:var(--gold);border-color:var(--gold)}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:8px 10px;position:relative}
+.book{position:relative;width:min(100%,1100px,calc((100svh - 330px)*1.395));aspect-ratio:1100/789;perspective:2600px;touch-action:pan-y pinch-zoom}
+.book img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;border-radius:4px;user-select:none;-webkit-user-drag:none}
+#under{box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.4,.1,.2,1);will-change:transform;pointer-events:none}
+#leaf.idle{transition:none}
+#leaf img{backface-visibility:hidden}
+#leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.28));opacity:var(--sh,0);transition:opacity .75s;backface-visibility:hidden;border-radius:4px}
+.nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:#fff;font-size:24px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.nav:hover,.nav:focus-visible{background:var(--gold2);outline:none}
+.nav.p{left:4px}.nav.n{right:4px}
+.nav:disabled{opacity:0;pointer-events:none}
+.swipe{display:flex;align-items:center;justify-content:center;gap:12px;max-width:1100px;width:100%;margin:2px auto 0;padding:10px 12px;color:#DFECF2;font:13px/1.3 var(--mono);letter-spacing:.02em;transition:opacity .5s,max-height .5s;max-height:60px;overflow:hidden}
+.swipe .hand{display:flex;align-items:center;gap:4px;color:var(--gold);font-size:18px;letter-spacing:0;animation:nudge 1.4s ease-in-out infinite}
+.swipe .ln{flex:1;max-width:80px;height:1px;background:rgba(201,150,63,.5)}
+.swipe.off{opacity:0;max-height:0;padding:0}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+.pickhd{max-width:1100px;width:100%;margin:6px auto 0;padding:0 12px;font:12px/1.3 var(--mono);color:var(--gold)}
+.low{max-width:1240px;width:100%;margin:0 auto;padding:4px 12px 14px}
+.prog{height:3px;background:rgba(255,255,255,.15);border-radius:3px;margin-bottom:8px}
+.prog i{display:block;height:100%;background:var(--gold);border-radius:3px;transition:width .4s}
+.thumbs{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:thin}
+.thumbs button{flex:none;border:2px solid transparent;padding:0;border-radius:4px;background:none;scroll-snap-align:center;opacity:.6}
+.thumbs button.on{border-color:var(--gold);opacity:1}
+.thumbs img{display:block;width:74px;height:53px;object-fit:cover;border-radius:2px}
+.vfoot{text-align:center;font:12px/1.4 var(--mono);color:#8D9598;margin:12px 0 0}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--navy2);border-top:1px solid rgba(223,236,242,.12);padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+.din{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.dtx{flex:1;line-height:1.25}.dtx b{display:block;font-size:15px}.dtx span{font:12px/1.3 var(--mono);color:#B9C4CA}
+.dock .hbtn{min-height:48px;padding:0 20px;font-size:15px}
+.dock .hbtn:disabled{background:#464B4E;color:#B9C4CA;cursor:default;animation:none}
+.cta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:10px;font-size:13px;color:#cdd6dc}
+.cta a{background:var(--gold);color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:99px}
+</style>
+
+<style>
+.cartb{position:relative;background:var(--gold)}
+.cartb em{position:absolute;top:-6px;right:-6px;background:#fff;color:var(--navy);font-style:normal;font-weight:700;font-size:12px;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;padding:0 5px}
+.pickrow{max-width:1100px;width:100%;margin:0 auto;padding:6px 12px 2px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px;min-height:50px}
+.add{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;background:#fff;color:var(--ink);border:2px solid #fff;border-radius:4px;padding:8px 10px 8px 12px;min-height:56px;font-size:14px;font-weight:600;text-align:left;line-height:1.25}
+.add i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;flex:none;font-size:16px}
+.add small{display:block;font:12px/1.4 var(--mono);color:#5E676C}
+.add.in{background:var(--gold);border-color:var(--gold);color:#fff}
+.add:not(.in):hover{border-color:var(--gold)}
+.add.in i{background:#fff;color:var(--gold)}
+.add.in small{color:#fff}
+.pq{display:flex;align-items:center;gap:4px}
+.pq button{width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:var(--gold);font-size:19px;font-weight:700}
+.pq output{min-width:24px;text-align:center;font-weight:700;font-size:16px}
+.pickrow .none{font-size:13px;color:#cdd6dc;align-self:center;text-align:center;grid-column:1/-1}
+#homeCart{display:none;margin:0 auto 18px;max-width:1100px;width:calc(100% - 32px)}
+#homeCart.on{display:flex;justify-content:center}
+.sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(10,20,28,.55)}
+.sheet.on{display:flex;justify-content:flex-end}
+.spanel{background:var(--card);color:var(--ink);width:min(100%,480px);height:100%;overflow-y:auto;padding:18px 18px 28px;display:flex;flex-direction:column;gap:14px;box-shadow:-10px 0 40px rgba(0,0,0,.3)}
+.spanel h3{margin:0;font-size:24px;line-height:1.15}
+.spanel .sub{margin:0;color:var(--mute);font-size:14px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.x{border:0;background:var(--bg);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:20px}
+.line{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid light-dark(#e4e8eb,#2b3c48)}
+.line img{width:62px;height:44px;object-fit:cover;object-position:0 0;border-radius:4px}
+.line b{display:block;font-size:15px;line-height:1.25}.line span{font:12px/1.4 var(--mono);color:var(--mute)}
+.qty{display:flex;align-items:center;gap:2px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid light-dark(#cfd6db,#3a4d5a);background:none;color:var(--ink);font-size:17px}
+.qty output{min-width:26px;text-align:center;font-weight:700}
+.empty{color:var(--mute);text-align:center;padding:30px 0}
+.btn{border:0;border-radius:99px;min-height:50px;padding:12px 18px;font-weight:700;font-size:16px;background:var(--gold);color:#fff;text-align:center;text-decoration:none;display:block;width:100%}
+.btn.ghost{background:none;color:var(--ink);border:1px solid light-dark(#cfd6db,#3a4d5a);font-weight:600}
+.btn:disabled{opacity:.45}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+label small{font-weight:400;color:var(--mute)}
+input,textarea{font:inherit;font-size:16px;padding:12px;border-radius:4px;border:1px solid light-dark(#cfd6db,#3a4d5a);background:var(--bg);color:var(--ink);width:100%}
+input:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+input[aria-invalid=true]{border-color:#c0392b}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+.err{color:#c0392b;font-size:14px;min-height:1em;margin:0}
+.done{text-align:center;display:grid;gap:12px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#fff;font-size:34px;display:grid;place-items:center;margin:10px auto 0}
+.note{font-size:13px;color:var(--mute);margin:0}
+</style>
+<section id="viewer" aria-label="Catálogo folheável">
+  <div class="bar">
+    <button class="ib" id="back" aria-label="Voltar às categorias">← Linhas</button>
+    <img src="logo-lg-w.png" alt="innovar" style="height:22px;width:auto;flex:none" class="vlogo">
+    <div class="t" id="title">Catálogo<small id="count">1 / 1</small></div>
+    <button class="ib cartb" id="cartBtn" aria-label="Minha seleção">Seleção<em id="badge">0</em></button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="stage">
+    <button class="nav p" id="prev" aria-label="Página anterior">‹</button>
+    <div class="book" id="book">
+      <img id="under" alt="">
+      <div id="leaf" class="idle"><img id="front" alt=""></div>
+    </div>
+    <button class="nav n" id="next" aria-label="Próxima página">›</button>
+  </div>
+  <div class="swipe" id="hint" aria-live="polite"><span class="ln"></span><span>arraste para o lado para ver mais</span><span class="hand" aria-hidden="true">›››</span><span class="ln"></span></div>
+  <p class="pickhd" id="pickhd">gostou? toque em + para escolher</p>
+  <div class="pickrow" id="pick" aria-live="polite"></div>
+  <div class="low">
+    <div class="prog"><i id="bar"></i></div>
+    <div class="thumbs" id="thumbs"></div>
+    <p class="vfoot">innovar · (48) 3645-0885 · @innovarsolucoeseespacos</p>
+  </div>
+  <div class="dock" id="dock"><div class="din"><div class="dtx" id="dockTx"><b>Escolha seus expositores</b><span>toque em + nos itens da página</span></div><button class="hbtn" id="cta">Pedir proposta <span aria-hidden="true">→</span></button></div></div>
+</section>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="spanel">
+    <div id="step1">
+      <div class="ph"><h3 id="shT">Minha seleção</h3><button class="x" data-close aria-label="Fechar">×</button></div>
+      <p class="sub">Toque em “Adicionar” nos expositores do catálogo. Depois, um cadastro rápido e a equipe INNOVAR retorna com a proposta.</p>
+      <div id="lines"></div>
+      <div style="display:grid;gap:10px;margin-top:14px">
+        <button class="btn" id="toForm">Continuar para o cadastro</button>
+        <button class="btn ghost" data-close>Continuar escolhendo</button>
+      </div>
+    </div>
+    <div id="step2" hidden>
+      <div class="ph"><h3>Seu cadastro</h3><button class="x" data-close aria-label="Fechar">×</button></div>
+      <p class="sub" id="sumLine"></p>
+      <form id="form" novalidate>
+        <label>Seu nome<input id="fNome" autocomplete="name" required></label>
+        <label>Nome da loja / empresa<input id="fLoja" autocomplete="organization" required></label>
+        <div class="two">
+          <label>Celular (WhatsApp)<input id="fCel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(48) 99999-9999" required></label>
+          <label>E-mail<input id="fMail" type="email" inputmode="email" autocomplete="email" required></label>
+        </div>
+        <div class="two">
+          <label>CEP da loja<input id="fCep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" required></label>
+          <label>Cidade / UF<input id="fCid" autocomplete="address-level2" placeholder="Florianópolis/SC" required></label>
+        </div>
+        <label>CNPJ <small>(opcional)</small><input id="fCnpj" inputmode="numeric"></label>
+        <label>Conte sobre sua loja ou projeto <small>(opcional)</small><textarea id="fObs" rows="3" placeholder="Ex.: loja nova, reforma do showroom, metragem, prazo da obra…"></textarea></label>
+        <p class="err" id="err"></p>
+        <button class="btn" type="submit">Concluir e enviar pedido</button>
+        <button class="btn ghost" type="button" id="backSel">Voltar para a seleção</button>
+      </form>
+    </div>
+    <div id="step3" hidden class="done">
+      <div class="ph" style="justify-content:flex-end"><button class="x" data-close aria-label="Fechar">×</button></div>
+      <div class="ok">✓</div>
+      <h3 id="okT">Pedido pronto!</h3>
+      <p class="sub">O WhatsApp da INNOVAR abriu com sua seleção e seu cadastro já escritos: é só tocar em enviar. Se não abriu, use o botão abaixo.</p>
+      <a class="btn" id="waLink" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <a class="btn ghost" id="mailLink" href="#" target="_blank" rel="noopener">Enviar também por e-mail</a>
+      <button class="btn ghost" id="copy">Copiar pedido</button>
+      <p class="note">WhatsApp INNOVAR: (48) 3645-0885 · E-mail: daniela.land@innovar.ind.br</p>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const r=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const C=[
+ {id:'revestimentos',n:'Revestimentos e pisos',d:'Mesas, gaveteiros, estantes, livros, quadros',p:r(8,30),c:8},
+ {id:'loucas-metais',n:'Louças e metais',d:'Armários, ilhas, totens, cubas e bacias',p:r(31,54),c:31},
+ {id:'funcional',n:'Funcional',d:'Demonstração com água no PDV',p:r(55,56),c:55},
+ {id:'quadro-iluminado',n:'Quadro iluminado',d:'Cubas e torneiras como peça de design',p:r(57,59),c:57},
+ {id:'escritorio',n:'Escritório',d:'Mesas de atendimento e apoio',p:r(60,62),c:60},
+ {id:'portas',n:'Portas',d:'Expositor para 12 portas',p:r(63,64),c:63},
+ {id:'telhas',n:'Telhas',d:'Quadro, prateleira e livro de telhas',p:r(65,67),c:65},
+ {id:'completo',n:'Ver catálogo completo',d:'Todas as 67 páginas',p:[1,...r(3,67),69],c:1,all:1}
+];
+const f=n=>'img/pg-'+String(n).padStart(2,'0')+'.jpg', t=n=>'th/pg-'+String(n).padStart(2,'0')+'.jpg';
+const $=i=>document.getElementById(i);
+const NAMES={"INN0045": "Mesa Retangular", "INN0046": "Mesa Quadrada para Moodboard", "INN0047": "Mesa Quadrada", "INN0053": "Mesa Escaninho 27 SKU", "INN0050": "Mesa Deslizante MDF 90×90", "INN0052": "Mesa Deslizante Metal 90×90", "INN0049": "Mesa Deslizante MDF 120×120", "INN0051": "Mesa Deslizante Metal 120×120", "INN0054": "Gaveteiro 14 Gavetas", "INN0055": "Gaveteiro 7 Gavetas 120×120", "INN0080": "Gaveteiro 7 Gavetas 30×30", "INN0056": "Expositor Deslizante 11 SKU", "INN0057": "Expositor Deslizante 6 SKU", "INN0058": "Expositor Escalonado 6 SKU", "INN0059": "Expositor Escalonado Réguas", "INN0079": "Escalonado Multiformatos Iluminado LE", "INN0061": "Escalonado Multiformatos", "INN0060": "Escalonado Multiformatos Iluminado LD", "INN0062": "Estante Escalonado", "INN0063": "Expositor de Mesa Metal 22 SKU", "INN0064": "Expositor de Mesa Metal 20 SKU", "INN0065": "Expositor de Mesa MDF 16 SKU", "INN0066": "Expositor de Mesa MDF 9 SKU", "INN0067": "Estante Escaninho Deslizante", "INN0068": "Estante Escaninho Escalonado", "INN0069": "Estante Réguas e Pequenos Formatos LE", "INN0072": "Estante Réguas", "INN0099": "Estante Réguas e Pequenos Formatos LD", "INN0070": "Painel Réguas", "INN0071": "Estante Ilha Réguas", "INN0073": "Expositor Painel Vinílicos", "INN0074": "Expositor Vinílicos", "INN0075": "Expositor Livro 10 Páginas", "INN0076": "Expositor Livro 20 Páginas", "INN0077": "Expositor Livro Frontal 11 Páginas", "INN0078": "Expositor Lastras", "INN0089": "Quadro Paginado 120×280", "INN0090": "Quadro Paginado 120×240", "INN0091": "Quadro Paginado 100×200", "INN0092": "Quadro Paginado 80×150", "INN0093": "Expositor Capela", "INN0005": "Armário Cubas e Metais com Gavetas", "INN0006": "Armário Bacias e Metais com Skate", "INN0007": "Armário Cubas e Metais", "INN0097": "Armário Cubas e Metais LE", "INN0008": "Armário Cubas e Metais Painéis Removíveis", "INN0009": "Armário Cubas e Metais LD", "INN0010": "Armário Cubas e Chuveiros INN0010", "INN0096": "Armário Cubas e Chuveiros INN0096", "INN0011": "Armário Cubas e Chuveiros INN0011", "INN0012": "Armário Cubas e Chuveiros INN0012", "INN0095": "Armário Chuveiros e Torneiras LE", "INN0013": "Armário Chuveiros e Torneiras", "INN0014": "Armário Chuveiros e Torneiras LD", "INN0015": "Expositor T Bacias MDF", "INN0016": "Expositor T Cubas e Bacias MDF", "INN0017": "Expositor T Bacias Metal", "INN0018": "Expositor L Bacias Metal", "INN0019": "Expositor L Cuba e Bacia MDF", "INN0020": "Gaveteiro Cubas de Embutir", "INN0021": "Gaveteiro Cubas de Apoio", "INN0022": "Ilha Ambiente Torneiras e Cubas com Arco Iluminado", "INN0023": "Ilha Ambiente Torneiras e Cubas", "INN0024": "Ilha Torneiras e Cubas", "INN0025": "Ilha Torneiras", "INN0026": "Ilha Torneiras e Acessórios com Gancheira", "INN0027": "Ilha Torneiras e Acessórios com Armário", "INN0028": "Expositor Trio de Cubas Metal", "INN0029": "Expositor Trio de Cubas MDF", "INN0030": "Ilha Torneiras 3 Níveis 110 cm", "INN0031": "Ilha Torneiras 3 Níveis 140 cm", "INN0032": "Ilha Chuveiros e Torneiras com Painel de Acessórios", "INN0033": "Torre de Nichos", "INN0034": "Torre de Nichos com Rodízios", "INN0035": "Totem Torneiras MDF 120 cm", "INN0036": "Totem Torneiras MDF 90 cm", "INN0037": "Totem Torneiras MDF 70 cm", "INN0038": "Totem Torneiras Metal 120 cm", "INN0039": "Totem Torneiras Metal 90 cm", "INN0040": "Totem Torneiras Metal 70 cm", "INN0041": "Ilha Torneiras e Acessórios", "INN0042": "Ponta de Gôndola com Armário", "INN0043": "Ponta de Gôndola com Gancheiras INN0043", "INN0044": "Ponta de Gôndola com Gancheiras INN0044", "INN0003": "Expositor Funcional 300 cm", "INN0004": "Expositor Funcional 150 cm", "INN0085": "Quadro Iluminado Cuba e Torneira", "INN0086": "Quadro Iluminado Torneira", "INN0087": "Quadro Iluminado 3 Cubas", "INN0088": "Quadro Iluminado 2 Cubas", "INN0002": "Mesa de Atendimento 110 cm", "INN0001": "Mesa de Atendimento 130 cm", "INN0098": "Mesa de Atendimento 200 cm", "INN0094": "Carrinho Gaveteiro Auxiliar", "INN0048": "Expositor de Portas", "INN0082": "Expositor de Telhas com Prateleiras Iluminadas", "INN0083": "Expositor de Telhas Tipo Quadro", "INN0081": "Expositor de Telhas Livro 6 Páginas", "INN0084": "Expositor de Telhas Livro 12 Páginas"};
+const ON_PAGE={"9": ["INN0045", "INN0046"], "10": ["INN0047", "INN0053"], "11": ["INN0050", "INN0052"], "12": ["INN0049", "INN0051"], "13": ["INN0054", "INN0055"], "14": ["INN0080"], "15": ["INN0056", "INN0057"], "16": ["INN0058", "INN0059"], "17": ["INN0079", "INN0061"], "18": ["INN0060", "INN0062"], "19": ["INN0063", "INN0064"], "20": ["INN0065", "INN0066"], "21": ["INN0067", "INN0068"], "22": ["INN0069", "INN0072"], "23": ["INN0099", "INN0070"], "24": ["INN0071"], "25": ["INN0073", "INN0074"], "26": ["INN0075", "INN0076"], "27": ["INN0077", "INN0078"], "28": ["INN0089", "INN0090"], "29": ["INN0091", "INN0092"], "30": ["INN0093"], "32": ["INN0005", "INN0006"], "33": ["INN0007"], "34": ["INN0008", "INN0097"], "35": ["INN0009", "INN0010"], "36": ["INN0096", "INN0011"], "37": ["INN0095", "INN0012"], "38": ["INN0014", "INN0013"], "39": ["INN0015", "INN0016"], "40": ["INN0017", "INN0018"], "41": ["INN0019"], "42": ["INN0020", "INN0021"], "43": ["INN0022", "INN0023"], "44": ["INN0024", "INN0025"], "45": ["INN0026", "INN0027"], "46": ["INN0028", "INN0029"], "47": ["INN0030", "INN0031"], "48": ["INN0032"], "49": ["INN0033", "INN0034"], "50": ["INN0036", "INN0035"], "51": ["INN0037", "INN0038"], "52": ["INN0039", "INN0040"], "53": ["INN0041", "INN0042"], "54": ["INN0043", "INN0044"], "56": ["INN0003", "INN0004"], "58": ["INN0085", "INN0086"], "59": ["INN0087", "INN0088"], "61": ["INN0002", "INN0001"], "62": ["INN0098", "INN0094"], "64": ["INN0048"], "66": ["INN0083", "INN0082"], "67": ["INN0084", "INN0081"]};
+
+const WA='554836450885';
+let cart={};try{cart=JSON.parse(localStorage.getItem('innovar-cart')||'{}')||{}}catch(e){cart={}}
+const pageOf={};for(const p in ON_PAGE)ON_PAGE[p].forEach(c=>pageOf[c]=+p);
+const save=()=>{try{localStorage.setItem('innovar-cart',JSON.stringify(cart))}catch(e){}};
+const total=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+function drawPick(){
+  const el=$('pick');if(!cat){return}
+  const codes=ON_PAGE[pages[i]]||[];$('pickhd').style.display=codes.length?'':'none';
+  el.innerHTML=codes.length?codes.map(c=>cart[c]?`<div class="add in"><i>✓</i><span>${NAMES[c]}<small>${c} · quantidade</small></span><div class="pq"><button data-q="${c}" data-d="-1" aria-label="Diminuir">−</button><output>${cart[c]}</output><button data-q="${c}" data-d="1" aria-label="Aumentar">+</button></div></div>`:`<button class="add" data-add="${c}"><i>+</i><span>Adicionar: ${NAMES[c]}<small>${c}</small></span></button>`).join(''):'<span class="none">Folheie até um expositor e toque em Adicionar para montar sua seleção.</span>';
+}
+function drawCart(){
+  const n=total();$('badge').textContent=n;
+  $('homeCart').textContent=`Ver minha seleção (${n})`;$('homeCart').classList.toggle('on',n>0);
+  const ks=Object.keys(cart);
+  $('lines').innerHTML=ks.length?ks.map(c=>`<div class="line"><img src="${t(pageOf[c])}" alt=""><div><b>${NAMES[c]}</b><span>${c}</span></div><div class="qty"><button data-q="${c}" data-d="-1" aria-label="Diminuir">−</button><output>${cart[c]}</output><button data-q="${c}" data-d="1" aria-label="Aumentar">+</button></div></div>`).join(''):'<p class="empty">Nenhum expositor ainda. Folheie o catálogo e toque em “Adicionar”.</p>';
+  $('toForm').disabled=!ks.length;
+  $('dockTx').innerHTML=n?`<b>${n} ${n>1?'expositores escolhidos':'expositor escolhido'}</b><span>continue escolhendo ou peça a proposta</span>`:'<b>Escolha seus expositores</b><span>toque em + nos itens da página</span>';
+  $('cta').disabled=!n;$('cta').classList.toggle('pulse',n>0);
+  drawPick();
+}
+function sheet(step){$('sheet').classList.add('on');['step1','step2','step3'].forEach((s,k)=>$(s).hidden=k!==step-1);$('sheet').querySelector('.spanel').scrollTop=0}
+function msg(){
+  const v=id=>$(id).value.trim();
+  let m='Olá, INNOVAR! Vi o catálogo e quero receber uma proposta destes expositores:\n';
+  for(const c in cart)m+=`• ${cart[c]}x ${NAMES[c]} (${c})\n`;
+  m+=`\nMeu cadastro:\nNome: ${v('fNome')}\nLoja: ${v('fLoja')}\nCelular: ${v('fCel')}\nE-mail: ${v('fMail')}\nCEP: ${v('fCep')}\nCidade/UF: ${v('fCid')}`;
+  if(v('fCnpj'))m+=`\nCNPJ: ${v('fCnpj')}`;
+  if(v('fObs'))m+=`\nSobre a loja/projeto: ${v('fObs')}`;
+  return m;
+}
+$('cartBtn').onclick=$('homeCart').onclick=$('cta').onclick=()=>{drawCart();sheet(1)};
+$('toForm').onclick=()=>{const n=total();$('sumLine').textContent=`${n} ${n>1?'expositores selecionados':'expositor selecionado'}. Preencha para a equipe comercial INNOVAR preparar sua proposta.`;sheet(2)};
+$('backSel').onclick=()=>sheet(1);
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('[data-close]'))$('sheet').classList.remove('on')});
+$('fCel').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length>10?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>6?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d});
+$('fCep').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d});
+for(const f of document.querySelectorAll('#form input'))f.addEventListener('input',()=>f.removeAttribute('aria-invalid'));
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();let bad=null;if(!total()){sheet(1);return}
+  const chk=[['fNome',v=>v.length>1],['fLoja',v=>v.length>1],['fCel',v=>v.replace(/\D/g,'').length>=10],['fMail',v=>/^\S+@\S+\.\S+$/.test(v)],['fCep',v=>v.replace(/\D/g,'').length===8],['fCid',v=>v.length>1]];
+  for(const [id,ok] of chk){const good=ok($(id).value.trim());$(id).setAttribute('aria-invalid',!good);if(!good&&!bad)bad=id}
+  if(bad){$('err').textContent='Para concluir, preencha os campos destacados: nome, loja, celular com DDD, e-mail, CEP (8 números) e cidade.';$(bad).focus();return}
+  $('err').textContent='';
+  $('waLink').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg());
+  $('mailLink').href='mailto:daniela.land@innovar.ind.br?cc=contato@innovar.ind.br&subject='+encodeURIComponent('Pedido de proposta pelo catálogo – '+$('fLoja').value.trim())+'&body='+encodeURIComponent(msg());
+  $('okT').textContent=`Pedido pronto, ${$('fNome').value.trim().split(' ')[0]}!`;
+  sheet(3);
+  try{$('waLink').click()}catch(x){}
+});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg());$('copy').textContent='Pedido copiado'}catch(e){$('copy').textContent='Não foi possível copiar'}};
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');if(a){const c=a.dataset.add;if(cart[c])delete cart[c];else cart[c]=1;save();drawCart();return}
+  const q=e.target.closest('[data-q]');if(q){const c=q.dataset.q;cart[c]=(cart[c]||0)+ +q.dataset.d;if(cart[c]<=0)delete cart[c];save();drawCart()}
+});
+
+$('cats').innerHTML=C.map(c=>`<button class="cat${c.all?' all':''}" data-c="${c.id}"><img src="${t(c.c)}" alt="" loading="lazy"><div><b>${c.n}</b><span>${c.d}</span></div></button>`).join('');
+$('chips').innerHTML=C.map(c=>`<button class="chip" data-c="${c.id}">${c.all?'Tudo':c.n}</button>`).join('');
+let cat=null,pages=[],i=0,busy=false;
+const cache={};const pre=n=>{if(n&&!cache[n]){cache[n]=new Image();cache[n].src=f(n)}};
+function open(id,keep){
+  cat=C.find(c=>c.id===id)||C[7];
+  pages=cat.all?cat.p:[1,...cat.p,69];
+  i=keep&&keep<pages.length?keep:(cat.all?0:1);flips=0;$('hint').classList.remove('off');
+  $('home').style.display='none';$('viewer').classList.add('on');
+  document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c===cat.id));
+  document.querySelector('.chip.on')?.scrollIntoView({inline:'center',block:'nearest'});
+  $('thumbs').innerHTML=pages.map((p,k)=>`<button data-k="${k}" aria-label="Página ${k+1}"><img src="${t(p)}" alt="" loading="lazy"></button>`).join('');
+  $('under').src=f(pages[i]);$('leaf').style.visibility='hidden';
+  ui();scrollTo(0,0);
+  if(location.hash!=='#'+cat.id)history.replaceState(null,'','#'+cat.id);
+}
+function ui(){
+  $('title').firstChild.nodeValue=cat.n.replace('Ver catálogo completo','Catálogo completo');
+  $('count').textContent=`Página ${i+1} de ${pages.length}`;
+  $('prev').disabled=i===0;$('next').disabled=i===pages.length-1;
+  $('bar').style.width=((i+1)/pages.length*100)+'%';
+  document.querySelectorAll('.thumbs button').forEach(b=>b.classList.toggle('on',+b.dataset.k===i));
+  document.querySelector('.thumbs button.on')?.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  pre(pages[i+1]);pre(pages[i+2]);pre(pages[i-1]);drawPick();
+}
+let flips=0;
+function go(k){
+  if(++flips>=3)$('hint').classList.add('off');
+  if(busy||k===i||k<0||k>=pages.length)return;
+  busy=true;const L=$('leaf'),fwd=k>i,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(red){i=k;$('under').src=f(pages[i]);ui();busy=false;return}
+  L.classList.add('idle');L.style.visibility='visible';
+  if(fwd){$('front').src=f(pages[i]);$('under').src=f(pages[k]);L.style.transform='rotateY(0deg)';L.style.setProperty('--sh',0)}
+  else{$('front').src=f(pages[k]);L.style.transform='rotateY(-180deg)';L.style.setProperty('--sh',1)}
+  i=k;ui();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{L.classList.remove('idle');L.style.transform=fwd?'rotateY(-180deg)':'rotateY(0deg)';L.style.setProperty('--sh',fwd?1:0)}));
+  setTimeout(()=>{if(!fwd)$('under').src=f(pages[i]);L.style.visibility='hidden';busy=false},780);
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-c]');if(c){open(c.dataset.c);return}
+  const k=e.target.closest('[data-k]');if(k)go(+k.dataset.k);
+});
+$('coverBtn').onclick=()=>open('completo');
+$('startBtn').onclick=()=>$('linhas').scrollIntoView({behavior:'smooth'});
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);
+$('back').onclick=()=>{$('viewer').classList.remove('on');$('home').style.display='';history.replaceState(null,'',location.pathname+location.search);cat=null};
+addEventListener('keydown',e=>{if(!cat||($('sheet').classList.contains('on')&&e.key!=='Escape'))return;if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);if(e.key==='Escape'){if($('sheet').classList.contains('on'))$('sheet').classList.remove('on');else $('back').click()}});
+let sx=null,sy=0;const B=$('book');
+B.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+B.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(dx<0?i+1:i-1);
+  else if(Math.abs(dx)<8&&Math.abs(dy)<8){const R=B.getBoundingClientRect();go(e.clientX>R.left+R.width/2?i+1:i-1)}
+  sx=null});
+
+const h=location.hash.slice(1);
+if(C.some(c=>c.id===h))open(h);
+drawCart();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
