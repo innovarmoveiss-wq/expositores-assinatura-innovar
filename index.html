@@ -344,11 +344,8 @@ body.shop .dock{display:block}
     <div id="step3" hidden class="done">
       <div class="ph" style="justify-content:flex-end"><button class="x" data-close aria-label="Fechar">×</button></div>
       <div class="ok">✓</div>
-      <h3 id="okT">Pedido pronto!</h3>
-      <p class="sub">O WhatsApp da INNOVAR abriu com sua seleção e seu cadastro já escritos: é só tocar em enviar. Se não abriu, use o botão abaixo.</p>
-      <a class="btn" id="waLink" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
-      <a class="btn ghost" id="mailLink" href="#" target="_blank" rel="noopener">Enviar também por e-mail</a>
-      <button class="btn ghost" id="copy">Copiar pedido</button>
+      <h3 id="okT">Pedido enviado!</h3>
+      <p class="sub">Recebemos teu cadastro e tua seleção. Nossa equipe já foi avisada por e-mail, e tu vais receber nossa mensagem no teu WhatsApp para seguirmos com o teu projeto.</p>
       <p class="note">Telefone e WhatsApp: <a href="tel:+554836450885">(48) 3645-0885</a><br><a href="https://www.instagram.com/innovarsolucoeseespacos/" target="_blank" rel="noopener">Visite nosso Instagram, clique aqui</a></p>
     </div>
   </div>
@@ -566,24 +563,9 @@ body.shop .dock{display:block}
       return;
     }
     $("err").textContent = "";
-    var MOB = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-    $("waLink").href = (MOB ? "whatsapp://send?phone=" : "https://web.whatsapp.com/send?phone=") + WA + "&text=" + encodeURIComponent(msg2());
-    $("mailLink").href = "mailto:daniela.land@innovar.ind.br?cc=contato@innovar.ind.br&subject=" + encodeURIComponent("Pedido de proposta pelo cat\xE1logo \u2013 " + $("fLoja").value.trim()) + "&body=" + encodeURIComponent(msg2());
-    $("okT").textContent = "Pedido pronto, ".concat($("fNome").value.trim().split(" ")[0], "!");
+    $("okT").textContent = "Pedido enviado, ".concat($("fNome").value.trim().split(" ")[0], "!");
     sheet2(3);
-    try {
-      $("waLink").click();
-    } catch (x) {
-    }
   });
-  $("copy").onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(msg2());
-      $("copy").textContent = "Pedido copiado";
-    } catch (e) {
-      $("copy").textContent = "N\xE3o foi poss\xEDvel copiar";
-    }
-  };
   document.addEventListener("click", (e) => {
     const g = e.target.closest("[data-pg]");
     if (g) {
