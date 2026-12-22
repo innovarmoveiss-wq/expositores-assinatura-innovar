@@ -742,7 +742,7 @@ body.shop .dock{display:block}
     var itens=[];try{var c=JSON.parse(localStorage.getItem('innovar-cart')||'{}');for(var k in c)itens.push(c[k]+'x '+k)}catch(x){}
     var sel=Array.prototype.map.call(document.querySelectorAll('#lines .line'),function(l){return l.querySelector('output').textContent+'x '+l.querySelector('b').textContent+' ('+l.querySelector('span').textContent+')'}).join('\n');
     var body={_subject:'Novo pedido pelo catálogo – '+v('fLoja'),_template:'table',_captcha:'false',_cc:'contato@innovar.ind.br',Nome:v('fNome'),Loja:v('fLoja'),Celular:v('fCel'),Email:v('fMail'),CEP:v('fCep'),Cidade:v('fCid'),CNPJ:v('fCnpj'),Sobre:v('fObs'),Expositores:sel||itens.join(', ')};
-    try{fetch('https://formsubmit.co/ajax/daniela.land@innovar.ind.br',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)}).catch(function(){})}catch(x){}
+    try{fetch('https://formsubmit.co/ajax/daniela.land@innovar.ind.br',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){})}catch(x){}
   });
 })();
 </script>
